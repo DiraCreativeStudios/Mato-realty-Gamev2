@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer Wars: Mato Realty LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;--navy2:#0F2044;--navy3:#1a3260;--navy4:#081020;
+  --gold:#C9A84C;--gold2:#E8C97A;--white:#F5F5F0;
+  --hero:#2196F3;--villain:#E53935;--hybrid:#9C27B0;--bad:#FF6F00;
+  --green:#4CAF50;--red:#F44336;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow-x:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);}
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ─── START ─── */
+#start-screen{
+  background:radial-gradient(ellipse at 55% 25%,#162a5c 0%,#0A1628 65%);
+  align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;padding:40px 20px;
+}
+.bg-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(201,168,76,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(201,168,76,.05) 1px,transparent 1px);
+  background-size:55px 55px;}
+.star-field{position:absolute;inset:0;pointer-events:none;}
+.star{position:absolute;border-radius:50%;background:rgba(201,168,76,.6);animation:twinkle var(--d) ease-in-out infinite var(--del);}
+@keyframes twinkle{0%,100%{opacity:.1;}50%{opacity:.9;}}
+.logo-wrap{position:relative;z-index:2;max-width:600px;}
+.mato-logo{
+  font-family:'Playfair Display',serif;font-size:clamp(56px,10vw,108px);font-weight:900;
+  background:linear-gradient(135deg,#a07828,var(--gold2),var(--gold),var(--gold2),#a07828);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gShimmer 4s ease-in-out infinite;letter-spacing:-3px;
+}
+@keyframes gShimmer{0%,100%{filter:brightness(1);}50%{filter:brightness(1.4);}}
+.mato-sub{font-size:clamp(10px,2vw,13px);letter-spacing:8px;color:rgba(201,168,76,.65);text-transform:uppercase;margin-top:2px;}
+.game-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,56px);font-weight:700;color:var(--white);margin:20px 0 4px;letter-spacing:-1px;}
+.game-subtitle{font-size:12px;color:rgba(245,245,240,.4);letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;}
+.live-count{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.3);border-radius:20px;font-size:12px;color:#EF9A9A;margin-bottom:16px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#E53935;animation:livePulse 1.2s ease-in-out infinite;}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:.5;}}
+.hype-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+.hype-tag{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1px;border:1px solid;}
+.hype-tag.t1{border-color:rgba(33,150,243,.4);color:#64B5F6;background:rgba(33,150,243,.1);}
+.hype-tag.t2{border-color:rgba(229,57,53,.4);color:#EF9A9A;background:rgba(229,57,53,.1);}
+.hype-tag.t3{border-color:rgba(201,168,76,.4);color:var(--gold2);background:rgba(201,168,76,.1);}
+.hype-tag.t4{border-color:rgba(76,175,80,.4);color:#81C784;background:rgba(76,175,80,.1);}
+.intro-text{font-size:14px;color:rgba(245,245,240,.65);margin-bottom:24px;line-height:1.8;max-width:460px;margin-left:auto;margin-right:auto;}
+
+/* Daily challenge banner */
+.daily-banner{
+  background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));
+  border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:10px 16px;
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  transition:all .2s;
+}
+.daily-banner:hover{border-color:var(--gold);background:rgba(201,168,76,.12);}
+.daily-banner-icon{font-size:20px;}
+.daily-banner-text{flex:1;text-align:left;}
+.daily-banner-title{font-size:13px;font-weight:700;color:var(--gold);}
+.daily-banner-sub{font-size:11px;color:rgba(245,245,240,.4);margin-top:1px;}
+.daily-banner-badge{font-size:11px;font-weight:700;color:var(--navy);background:var(--gold);padding:3px 10px;border-radius:20px;}
+
+.big-start-btn{
+  padding:20px 64px;background:linear-gradient(135deg,#a07828,var(--gold),var(--gold2),var(--gold));
+  border:none;border-radius:6px;color:var(--navy);
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:900;
+  cursor:pointer;transition:all .25s;letter-spacing:1px;
+  box-shadow:0 6px 32px rgba(201,168,76,.5);margin-bottom:12px;
+  background-size:200% 100%;animation:btnShine 3s ease infinite;
+}
+@keyframes btnShine{0%{background-position:0%;}50%{background-position:100%;}100%{background-position:0%;}}
+.big-start-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px rgba(201,168,76,.7);}
+.start-note{font-size:12px;color:rgba(245,245,240,.3);letter-spacing:1px;margin-bottom:16px;}
+
+/* Challenge grid */
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;max-width:440px;margin-left:auto;margin-right:auto;}
+.chal-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;}
+.chal-card:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.06);}
+.chal-card-icon{font-size:24px;margin-bottom:4px;}
+.chal-card-title{font-size:12px;font-weight:700;color:var(--gold2);margin-bottom:2px;}
+.chal-card-desc{font-size:10px;color:rgba(245,245,240,.35);}
+
+.footer-links{display:flex;gap:20px;justify-content:center;font-size:13px;}
+.tlink{color:rgba(201,168,76,.55);cursor:pointer;text-decoration:underline;}
+.tlink:hover{color:var(--gold);}
+
+/* ─── GAME LAYOUT ─── */
+#game-screen{background:var(--navy4);flex-direction:column;}
+.scandal-banner{display:none;background:linear-gradient(90deg,#b71c1c,var(--villain),#b71c1c);padding:8px;text-align:center;font-size:11px;font-weight:700;letter-spacing:3px;animation:scBlink 1s ease-in-out infinite;}
+@keyframes scBlink{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+/* Competitor ghost bar */
+.ghost-bar{
+  display:flex;align-items:center;gap:8px;padding:5px 16px;
+  background:rgba(229,57,53,.06);border-bottom:1px solid rgba(229,57,53,.1);
+  font-size:11px;color:rgba(245,245,240,.4);flex-shrink:0;overflow:hidden;
+}
+.ghost-avatar{width:22px;height:22px;border-radius:50%;background:rgba(229,57,53,.2);border:1px solid rgba(229,57,53,.4);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.ghost-name{color:rgba(229,57,53,.8);font-weight:700;font-size:11px;}
+.ghost-action{color:rgba(245,245,240,.35);font-style:italic;}
+.ghost-score{margin-left:auto;font-family:'DM Mono',monospace;color:rgba(229,57,53,.7);font-size:11px;}
+
+/* Top bar */
+.game-header{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:10px 20px;background:var(--navy2);
+  border-bottom:1px solid rgba(201,168,76,.2);
+  position:sticky;top:0;z-index:200;flex-shrink:0;
+}
+.hdr-brand{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);font-weight:700;}
+.hdr-round-lbl{font-size:10px;color:rgba(245,245,240,.35);letter-spacing:2px;text-transform:uppercase;}
+.hdr-center{text-align:center;}
+.hdr-title{font-size:13px;color:var(--gold2);font-weight:700;margin-top:1px;}
+.hdr-dna{font-size:10px;color:rgba(245,245,240,.3);margin-top:1px;}
+.hdr-right{display:flex;justify-content:flex-end;gap:8px;align-items:center;}
+.hdr-btn{padding:6px 13px;background:transparent;border:1px solid;border-radius:3px;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.hdr-btn.gold{border-color:var(--gold);color:var(--gold);}
+.hdr-btn.gold:hover{background:var(--gold);color:var(--navy);}
+
+.round-track{display:flex;gap:3px;padding:5px 20px;background:var(--navy2);border-bottom:1px solid rgba(255,255,255,.04);flex-shrink:0;}
+.rd{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.1);transition:all .4s;}
+.rd.done{background:var(--gold);}
+.rd.now{background:var(--gold2);animation:rdPulse 1.2s ease-in-out infinite;}
+@keyframes rdPulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+/* Stats bar */
+.stats-bar{display:flex;gap:0;padding:0;background:rgba(8,16,32,.98);border-bottom:1px solid rgba(255,255,255,.06);overflow-x:auto;flex-shrink:0;}
+.si{display:flex;flex-direction:column;align-items:center;padding:8px 10px;flex:1;min-width:52px;border-right:1px solid rgba(255,255,255,.04);}
+.si:last-child{border-right:none;}
+.si-lbl{font-size:9px;letter-spacing:1px;color:rgba(245,245,240,.3);text-transform:uppercase;margin-bottom:2px;}
+.si-val{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--white);line-height:1;}
+.si-val.up{color:#4CAF50;animation:svUp .5s;}
+.si-val.down{color:#F44336;animation:svDn .5s;}
+@keyframes svUp{0%{transform:scale(1.4) translateY(-3px);}100%{transform:scale(1) translateY(0);}}
+@keyframes svDn{0%{transform:scale(.7);}100%{transform:scale(1);}}
+.sbar{height:2px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:3px;width:100%;overflow:hidden;}
+.sb{height:100%;border-radius:2px;transition:width .5s ease;}
+
+/* DNA bar */
+.dna-bar{display:flex;height:3px;overflow:hidden;flex-shrink:0;}
+.dna-hero{background:var(--hero);transition:flex .6s ease;}
+.dna-villain{background:var(--villain);transition:flex .6s ease;}
+.dna-hybrid{background:var(--hybrid);transition:flex .6s ease;}
+
+/* Watchers bar (fake social) */
+.watchers-bar{
+  display:flex;align-items:center;gap:8px;padding:5px 16px;
+  background:rgba(8,16,32,.7);border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:10px;color:rgba(245,245,240,.28);flex-shrink:0;
+  overflow:hidden;white-space:nowrap;
+}
+.watcher-avatars{display:flex;gap:-4px;}
+.watcher-av{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.15);font-size:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--navy3);margin-right:-5px;}
+.watchers-reaction{display:flex;gap:6px;margin-left:auto;font-size:13px;}
+.wr{animation:wrPop .3s ease;}
+@keyframes wrPop{0%{transform:scale(0);}100%{transform:scale(1);}}
+
+/* Main body */
+.game-body{display:grid;grid-template-columns:1fr 270px;flex:1;min-height:0;overflow:hidden;}
+.scenario-col{overflow-y:auto;padding:18px 20px 32px;}
+
+/* NPC panel */
+.npc-panel{background:rgba(8,16,32,.6);border-left:1px solid rgba(201,168,76,.15);overflow-y:auto;display:flex;flex-direction:column;}
+.npc-panel-hdr{padding:12px 14px 8px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px;position:sticky;top:0;background:rgba(8,16,32,.95);z-index:10;}
+.npc-panel-title{font-size:10px;letter-spacing:3px;color:rgba(201,168,76,.55);text-transform:uppercase;font-weight:700;}
+.npc-panel-hint{font-size:10px;color:rgba(245,245,240,.2);margin-left:auto;}
+
+.npc-card{border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;transition:background .2s;}
+.npc-card-head{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;transition:background .2s;user-select:none;}
+.npc-card-head:hover{background:rgba(255,255,255,.03);}
+.npc-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;border:2px solid;transition:all .2s;}
+.npc-card.becky .npc-av{border-color:rgba(33,150,243,.5);background:rgba(33,150,243,.08);}
+.npc-card.nathalia .npc-av{border-color:rgba(156,39,176,.5);background:rgba(156,39,176,.08);}
+.npc-card.issey .npc-av{border-color:rgba(255,152,0,.5);background:rgba(255,152,0,.08);}
+.npc-card.deliga .npc-av{border-color:rgba(76,175,80,.5);background:rgba(76,175,80,.08);}
+.npc-card-meta{flex:1;min-width:0;}
+.npc-card-name{font-size:12px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.npc-card.becky .npc-card-name{color:#64B5F6;}
+.npc-card.nathalia .npc-card-name{color:#CE93D8;}
+.npc-card.issey .npc-card-name{color:#FFB74D;}
+.npc-card.deliga .npc-card-name{color:#81C784;}
+.npc-card-role{font-size:10px;color:rgba(245,245,240,.3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.npc-chevron{font-size:11px;color:rgba(245,245,240,.22);transition:transform .2s;flex-shrink:0;}
+.npc-card.open .npc-chevron{transform:rotate(90deg);}
+.npc-avail-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.npc-avail-dot.on{background:#4CAF50;}
+.npc-avail-dot.off{background:rgba(255,255,255,.12);}
+
+.npc-body{display:none;padding:0 12px 12px;}
+.npc-card.open .npc-body{display:block;}
+.npc-intro-bubble{background:rgba(255,255,255,.04);border-radius:6px;padding:9px 11px;font-size:11px;line-height:1.55;color:rgba(245,245,240,.7);margin-bottom:9px;font-style:italic;}
+.npc-cooldown-msg{font-size:11px;color:rgba(245,245,240,.25);padding:4px 0 8px;text-align:center;}
+.npc-topic{padding:8px 10px;border-radius:6px;margin-bottom:5px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .18s;}
+.npc-card.becky .npc-topic:hover{border-color:rgba(33,150,243,.4);background:rgba(33,150,243,.06);}
+.npc-card.nathalia .npc-topic:hover{border-color:rgba(156,39,176,.4);background:rgba(156,39,176,.06);}
+.npc-card.issey .npc-topic:hover{border-color:rgba(255,152,0,.4);background:rgba(255,152,0,.06);}
+.npc-card.deliga .npc-topic:hover{border-color:rgba(76,175,80,.4);background:rgba(76,175,80,.06);}
+.npc-topic-label{font-size:11px;color:rgba(245,245,240,.8);line-height:1.4;font-weight:500;}
+.npc-topic-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap;}
+.npc-topic-cost{font-size:10px;color:rgba(245,245,240,.3);font-family:'DM Mono',monospace;}
+.npc-topic-bonus{font-size:10px;color:#81C784;font-weight:600;}
+.npc-response-bubble{background:rgba(255,255,255,.05);border-radius:6px;padding:9px 11px;font-size:11px;line-height:1.55;color:rgba(245,245,240,.85);margin-bottom:7px;border-left:3px solid;}
+.npc-card.becky .npc-response-bubble{border-left-color:#2196F3;}
+.npc-card.nathalia .npc-response-bubble{border-left-color:#9C27B0;}
+.npc-card.issey .npc-response-bubble{border-left-color:#FF9800;}
+.npc-card.deliga .npc-response-bubble{border-left-color:#4CAF50;}
+.npc-applied-tag{font-size:10px;color:#81C784;margin-bottom:5px;font-weight:600;}
+.npc-used-tag{font-size:10px;color:rgba(245,245,240,.22);margin-top:3px;font-style:italic;}
+.npc-card.irrelevant .npc-card-head{opacity:.4;pointer-events:none;}
+.npc-card.irrelevant .npc-body{display:none!important;}
+
+/* Memory feed at bottom of NPC panel */
+.npc-memory{border-top:1px solid rgba(255,255,255,.05);padding:12px;}
+.npc-memory-title{font-size:9px;letter-spacing:2px;color:rgba(245,245,240,.2);text-transform:uppercase;margin-bottom:8px;}
+.memory-item{font-size:11px;color:rgba(245,245,240,.4);line-height:1.5;margin-bottom:6px;padding-left:8px;border-left:2px solid rgba(201,168,76,.2);}
+.memory-item.bad{border-left-color:rgba(229,57,53,.4);color:rgba(239,154,154,.6);}
+.memory-item.good{border-left-color:rgba(76,175,80,.4);color:rgba(129,199,132,.6);}
+
+/* ─── SCENARIO ─── */
+.sc-card{background:linear-gradient(160deg,var(--navy2),#0c1a38);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:22px 22px 18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.sc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);}
+.sc-badge{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sc-badge-pill{padding:2px 9px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:1px;}
+.sc-title{font-family:'Playfair Display',serif;font-size:clamp(17px,3vw,24px);font-weight:700;margin-bottom:10px;line-height:1.2;}
+.sc-context{font-size:13px;color:rgba(245,245,240,.82);line-height:1.8;margin-bottom:12px;}
+.sc-stakes{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.22);border-radius:4px;font-size:11px;color:#EF9A9A;}
+
+/* Consequence callback banner */
+.consequence-banner{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);
+  border-radius:8px;margin-bottom:12px;font-size:12px;line-height:1.5;
+  color:rgba(245,245,240,.75);
+}
+.consequence-banner-icon{font-size:20px;flex-shrink:0;}
+
+/* Cliffhanger teaser */
+.cliffhanger{
+  background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.18);
+  border-radius:6px;padding:10px 14px;margin-top:14px;font-size:11px;
+  color:rgba(100,181,246,.7);font-style:italic;display:none;
+}
+.cliffhanger.show{display:block;}
+
+.timer-row{display:flex;align-items:center;gap:12px;margin-top:14px;}
+.timer-ring{position:relative;width:48px;height:48px;flex-shrink:0;}
+.t-svg{transform:rotate(-90deg);}
+.t-circle{stroke-dasharray:138;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s;}
+.t-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'DM Mono',monospace;font-size:15px;font-weight:700;}
+.timer-hint{font-size:11px;color:rgba(245,245,240,.25);line-height:1.5;}
+
+/* Social proof bar */
+.social-proof{
+  display:flex;align-items:center;gap:8px;padding:8px 12px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);
+  border-radius:6px;margin-bottom:10px;font-size:11px;color:rgba(245,245,240,.35);
+}
+.sp-icon{font-size:14px;}
+
+/* ─── CHOICES ─── */
+.choices-label{font-size:10px;letter-spacing:3px;color:rgba(245,245,240,.22);text-transform:uppercase;margin-bottom:8px;padding-left:2px;}
+.choices{display:flex;flex-direction:column;gap:7px;}
+.choice-btn{
+  padding:14px 17px;border:1px solid rgba(255,255,255,.08);border-radius:8px;
+  background:rgba(255,255,255,.02);cursor:pointer;text-align:left;
+  transition:all .18s;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:11px;
+}
+.choice-btn:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.17);transform:translateX(3px);}
+.choice-letter{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;flex-shrink:0;font-family:'DM Mono',monospace;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.16);color:rgba(245,245,240,.35);transition:all .18s;margin-top:1px;}
+.choice-btn:hover .choice-letter{border-color:var(--gold);color:var(--gold);}
+.choice-content{flex:1;}
+.choice-text{font-size:13px;line-height:1.6;color:rgba(245,245,240,.85);}
+/* Majority indicator (shown after choice) */
+.choice-majority{display:none;margin-top:5px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;}
+.choice-majority-fill{height:100%;border-radius:2px;transition:width 1s ease;}
+.choice-majority-label{display:none;font-size:10px;margin-top:3px;color:rgba(245,245,240,.35);}
+.choice-btn.disabled{pointer-events:none;}
+.choice-btn.selected{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.choice-btn.selected .choice-letter{border-color:var(--gold);color:var(--gold);}
+.choice-btn.majority-winner{border-color:rgba(33,150,243,.3);}
+.choice-btn.majority-winner::after{content:'Most chosen';position:absolute;top:8px;right:10px;font-size:9px;color:rgba(100,181,246,.6);letter-spacing:1px;}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.93);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.show{opacity:1;pointer-events:all;}
+
+/* Outcome */
+.oc-card{background:linear-gradient(160deg,var(--navy2),#0c1a38);border:1px solid rgba(201,168,76,.28);border-radius:14px;padding:30px 26px;max-width:500px;width:92%;text-align:center;animation:ocPop .35s cubic-bezier(.34,1.4,.64,1);}
+@keyframes ocPop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.oc-emoji{font-size:50px;margin-bottom:10px;display:block;}
+.oc-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:5px;}
+.oc-path-reveal{display:inline-block;padding:3px 13px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.oc-desc{font-size:13px;color:rgba(245,245,240,.75);line-height:1.7;margin-bottom:16px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px;}
+.chip{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;font-family:'DM Mono',monospace;}
+.chip.pos{background:rgba(46,125,50,.3);border:1px solid rgba(46,125,50,.5);color:#81C784;}
+.chip.neg{background:rgba(229,57,53,.2);border:1px solid rgba(229,57,53,.4);color:#EF9A9A;}
+
+/* Majority reveal in outcome */
+.oc-majority{background:rgba(255,255,255,.04);border-radius:8px;padding:12px 14px;margin-bottom:14px;text-align:left;}
+.oc-majority-title{font-size:10px;letter-spacing:2px;color:rgba(245,245,240,.3);text-transform:uppercase;margin-bottom:10px;}
+.oc-maj-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.oc-maj-letter{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:'DM Mono',monospace;border:1px solid rgba(255,255,255,.15);color:rgba(245,245,240,.4);flex-shrink:0;}
+.oc-maj-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.oc-maj-bar{height:100%;border-radius:2px;transition:width 1.2s ease;}
+.oc-maj-pct{font-size:11px;font-family:'DM Mono',monospace;color:rgba(245,245,240,.4);min-width:32px;text-align:right;}
+.oc-maj-you{font-size:9px;color:var(--gold);font-weight:700;letter-spacing:1px;margin-left:4px;}
+
+.streak-msg{font-size:12px;color:var(--gold);margin-bottom:12px;font-weight:600;min-height:18px;}
+.next-btn{padding:12px 36px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:6px;color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.4);}
+.next-preview{font-size:11px;color:rgba(245,245,240,.3);margin-top:10px;font-style:italic;}
+
+/* Event overlay */
+#eventOverlay{z-index:600;}
+.ev-card{background:linear-gradient(135deg,var(--navy2),var(--navy3));border:2px solid var(--gold);border-radius:14px;padding:38px 30px;max-width:460px;width:92%;text-align:center;box-shadow:0 0 80px rgba(201,168,76,.2);animation:evPop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes evPop{from{transform:scale(.6) rotate(-3deg);}to{transform:scale(1) rotate(0);}}
+.ev-tag{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.ev-icon{font-size:60px;display:block;margin-bottom:10px;animation:evBounce 1s ease-in-out infinite;}
+@keyframes evBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.ev-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:7px;}
+.ev-desc{font-size:13px;line-height:1.7;color:rgba(245,245,240,.8);margin-bottom:14px;}
+.ack-btn{padding:12px 36px;background:var(--gold);border:none;border-radius:6px;color:var(--navy);font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;}
+.ack-btn:hover{background:var(--gold2);}
+
+/* Store */
+#store-screen{background:var(--navy);}
+.store-hdr{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--navy2);border-bottom:1px solid rgba(201,168,76,.2);flex-wrap:wrap;}
+.store-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);font-weight:700;}
+.back-btn{padding:7px 14px;background:transparent;border:1px solid rgba(245,245,240,.2);border-radius:3px;color:var(--white);font-size:11px;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all .2s;}
+.back-btn:hover{border-color:var(--white);}
+.store-cash{font-family:'DM Mono',monospace;font-size:16px;color:var(--gold);font-weight:500;margin-left:auto;}
+.store-cats{display:flex;gap:6px;padding:10px 20px;overflow-x:auto;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.05);}
+.cat-btn{padding:5px 14px;border:1px solid rgba(245,245,240,.12);border-radius:20px;background:transparent;color:rgba(245,245,240,.4);font-size:11px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap;}
+.cat-btn.active{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700;}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;padding:14px 20px 32px;}
+.si-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:15px;transition:all .2s;position:relative;overflow:hidden;}
+.si-card:hover{border-color:rgba(201,168,76,.26);transform:translateY(-2px);}
+.si-rar{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:5px;}
+.rar-common{color:#90A4AE;}.rar-rare{color:#4A90D9;}.rar-epic{color:#CE93D8;}.rar-legendary{color:var(--gold);animation:gShimmer 2s ease-in-out infinite;}
+.si-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;margin-bottom:3px;}
+.si-desc{font-size:11px;color:rgba(245,245,240,.4);line-height:1.5;margin-bottom:9px;}
+.si-boosts{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px;}
+.bchip{font-size:10px;padding:2px 6px;background:rgba(46,125,50,.13);border:1px solid rgba(46,125,50,.26);border-radius:3px;color:#81C784;font-family:'DM Mono',monospace;}
+.si-footer{display:flex;align-items:center;justify-content:space-between;}
+.si-cost{font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);font-weight:500;}
+.buy-btn{padding:5px 14px;border:none;border-radius:3px;font-size:10px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.buy-btn.can{background:var(--gold);color:var(--navy);}
+.buy-btn.can:hover{background:var(--gold2);}
+.buy-btn.owned{background:rgba(46,125,50,.3);color:#81C784;cursor:default;}
+.buy-btn.broke{background:rgba(255,255,255,.05);color:rgba(245,245,240,.15);cursor:default;}
+.leg-glow::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);pointer-events:none;}
+
+/* End screen */
+#end-screen{background:radial-gradient(ellipse at center,#162850 0%,var(--navy) 70%);align-items:center;justify-content:center;padding:28px 20px;overflow-y:auto;}
+.end-card{max-width:600px;width:100%;text-align:center;}
+.end-label{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.end-rank{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,56px);font-weight:900;margin-bottom:6px;}
+.end-path-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.end-roast{font-size:13px;color:rgba(245,245,240,.6);font-style:italic;margin-bottom:22px;line-height:1.7;max-width:460px;margin-left:auto;margin-right:auto;}
+.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.es{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:13px;}
+.es-val{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--gold);}
+.es-lbl{font-size:10px;letter-spacing:2px;color:rgba(245,245,240,.28);text-transform:uppercase;margin-top:3px;}
+.dna-end{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:15px;margin-bottom:14px;}
+.dna-end-label{font-size:11px;letter-spacing:2px;color:rgba(245,245,240,.32);text-transform:uppercase;margin-bottom:10px;}
+.dna-track{height:18px;border-radius:4px;overflow:hidden;display:flex;}
+.dna-track-hero{background:linear-gradient(90deg,var(--hero),#5C6BC0);transition:flex 1s ease;}
+.dna-track-hybrid{background:var(--hybrid);transition:flex 1s ease;}
+.dna-track-villain{background:linear-gradient(90deg,#d32f2f,var(--villain));transition:flex 1s ease;}
+.dna-track-labels{display:flex;justify-content:space-between;font-size:10px;margin-top:5px;color:rgba(245,245,240,.32);}
+
+/* Viral career card */
+.career-card-wrap{background:var(--navy2);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:16px;margin-bottom:14px;}
+.career-card-inner{
+  background:linear-gradient(135deg,#0F2044,#1a3260);
+  border:1px solid rgba(201,168,76,.35);border-radius:8px;padding:18px;
+  position:relative;overflow:hidden;
+}
+.career-card-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.career-card-brand{font-size:9px;letter-spacing:4px;color:rgba(201,168,76,.45);text-transform:uppercase;margin-bottom:8px;}
+.career-card-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--gold);margin-bottom:2px;}
+.career-card-title{font-size:12px;color:rgba(245,245,240,.5);margin-bottom:12px;letter-spacing:1px;}
+.career-card-stats{display:flex;gap:14px;margin-bottom:12px;}
+.career-card-stat{text-align:center;}
+.career-card-stat-val{font-family:'DM Mono',monospace;font-size:16px;font-weight:700;color:var(--white);}
+.career-card-stat-lbl{font-size:9px;letter-spacing:1px;color:rgba(245,245,240,.3);text-transform:uppercase;}
+.career-card-dna{height:4px;border-radius:2px;overflow:hidden;display:flex;margin-bottom:8px;}
+.career-card-quote{font-size:11px;color:rgba(245,245,240,.4);font-style:italic;}
+.career-card-score{font-family:'DM Mono',monospace;position:absolute;top:14px;right:14px;font-size:18px;color:var(--gold);font-weight:700;}
+
+.career-card-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+
+/* Controversial pick reveal */
+.controversial-wrap{background:rgba(229,57,53,.05);border:1px solid rgba(229,57,53,.15);border-radius:8px;padding:14px;margin-bottom:14px;}
+.controversial-title{font-size:10px;letter-spacing:2px;color:rgba(239,154,154,.6);text-transform:uppercase;margin-bottom:6px;}
+.controversial-desc{font-size:13px;color:rgba(245,245,240,.7);line-height:1.6;}
+.controversial-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;margin-top:6px;background:rgba(229,57,53,.2);color:#EF9A9A;border:1px solid rgba(229,57,53,.3);}
+
+.end-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+.end-btn{padding:11px 24px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.5px;}
+.end-btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:var(--navy);}
+.end-btn.secondary{background:transparent;border:1px solid rgba(245,245,240,.16);color:var(--white);}
+.end-btn.viral{background:linear-gradient(135deg,#E53935,#c62828);border:none;color:var(--white);}
+.end-btn:hover{transform:translateY(-2px);}
+.score-line{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:4px;}
+
+/* LB overlay */
+.lb-overlay{position:fixed;inset:0;background:rgba(5,10,20,.95);display:flex;align-items:center;justify-content:center;z-index:800;opacity:0;pointer-events:none;transition:opacity .3s;}
+.lb-overlay.show{opacity:1;pointer-events:all;}
+.lb-card{background:var(--navy2);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:24px;max-width:440px;width:92%;max-height:85vh;overflow-y:auto;}
+.lb-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.lb-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);}
+.lb-close{background:transparent;border:none;color:rgba(245,245,240,.3);cursor:pointer;font-size:20px;}
+.lb-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.lb-medal{font-size:15px;width:26px;}
+.lb-info{flex:1;}
+.lb-name{font-weight:600;font-size:13px;}
+.lb-sub{font-size:11px;color:rgba(245,245,240,.28);margin-top:1px;}
+.lb-pts{font-family:'DM Mono',monospace;color:var(--gold2);font-size:13px;font-weight:600;}
+.daily-sect{margin-top:14px;}
+.daily-lbl{font-size:10px;letter-spacing:2px;color:rgba(245,245,240,.25);text-transform:uppercase;margin-bottom:5px;}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy2);border:1px solid var(--gold);border-radius:8px;padding:9px 20px;font-size:13px;color:var(--gold);opacity:0;transition:opacity .3s;z-index:1000;white-space:nowrap;}
+.toast.show{opacity:1;}
+
+/* Effects */
+.shake{animation:shk .4s ease;}
+@keyframes shk{0%,100%{transform:translateX(0);}20%{transform:translateX(-9px);}40%{transform:translateX(9px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.cfwrap{position:fixed;inset:0;pointer-events:none;z-index:990;}
+.cf{position:absolute;animation:cffall linear forwards;}
+@keyframes cffall{0%{opacity:1;transform:translateY(-10px) rotate(0);}100%{opacity:0;transform:translateY(100vh) rotate(800deg);}}
+.fi{position:fixed;pointer-events:none;font-family:'DM Mono',monospace;font-size:16px;font-weight:700;z-index:995;animation:fianim 1.4s ease-out forwards;}
+@keyframes fianim{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-80px);}}
+
+/* High risk pulse effect on game body */
+.game-body.high-risk .scenario-col{animation:dangerPulse 3s ease-in-out infinite;}
+@keyframes dangerPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(229,57,53,0);}50%{box-shadow:inset 0 0 40px rgba(229,57,53,.06);}}
+
+/* Mobile */
+@media(max-width:700px){
+  .game-body{grid-template-columns:1fr;grid-template-rows:1fr auto;}
+  .npc-panel{border-left:none;border-top:1px solid rgba(201,168,76,.12);max-height:240px;}
+  .ghost-bar{display:none;}
+  .watchers-bar{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ START ═══ -->
+<div class="screen active" id="start-screen">
+  <div class="bg-grid"></div>
+  <div class="star-field" id="starField"></div>
+  <div class="logo-wrap">
+    <div class="mato-logo">MATO</div>
+    <div class="mato-sub">Realty LLC</div>
+    <div class="game-title">Offer Wars</div>
+    <div class="game-subtitle">Naples, FL · Training Arena</div>
+    <div class="live-count"><div class="live-dot"></div><span id="liveCount">2,847 agents playing now</span></div>
+    <div class="hype-tags">
+      <span class="hype-tag t1">⚖️ Ethical Dilemmas</span>
+      <span class="hype-tag t2">🦈 High Stakes</span>
+      <span class="hype-tag t3">👑 Real Scenarios</span>
+      <span class="hype-tag t4">🔥 Daily Challenges</span>
+    </div>
+
+    <div class="daily-banner" onclick="startDailyChallenge()">
+      <div class="daily-banner-icon">📅</div>
+      <div class="daily-banner-text">
+        <div class="daily-banner-title">Daily Challenge — Active Now</div>
+        <div class="daily-banner-sub" id="dailyChallengeDesc">Beat today's scenario. Compete on the global board.</div>
+      </div>
+      <div class="daily-banner-badge">PLAY</div>
+    </div>
+
+    <p class="intro-text">You just got licensed. No path assigned. No label.<br><strong>Your choices reveal who you really are.</strong><br>12 rounds. Real scenarios. Real consequences.</p>
+
+    <div class="challenge-grid">
+      <div class="chal-card" onclick="startGame('normal')">
+        <div class="chal-card-icon">🏢</div>
+        <div class="chal-card-title">Career Mode</div>
+        <div class="chal-card-desc">Full 12-round story</div>
+      </div>
+      <div class="chal-card" onclick="startGame('speed')">
+        <div class="chal-card-icon">⚡</div>
+        <div class="chal-card-title">Speed Run</div>
+        <div class="chal-card-desc">8 rounds, 10 sec timer</div>
+      </div>
+      <div class="chal-card" onclick="startGame('villain')">
+        <div class="chal-card-icon">🦈</div>
+        <div class="chal-card-title">Villain Mode</div>
+        <div class="chal-card-desc">Play to the dark side</div>
+      </div>
+      <div class="chal-card" onclick="startGame('hero')">
+        <div class="chal-card-icon">⚖️</div>
+        <div class="chal-card-title">Hero Mode</div>
+        <div class="chal-card-desc">Ethical agent challenge</div>
+      </div>
+    </div>
+
+    <button class="big-start-btn" onclick="startGame('normal')">Begin Your Career →</button>
+    <div class="start-note">No path selected — your decisions decide everything</div>
+    <div class="footer-links">
+      <span class="tlink" onclick="showLeaderboard()">🏆 Leaderboard</span>
+      <span class="tlink" id="contLink" style="display:none" onclick="continueGame()">▶ Continue</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GAME ═══ -->
+<div class="screen" id="game-screen">
+  <div class="scandal-banner" id="scandalBanner">⚠️ SCANDAL MODE ACTIVE — ONE WRONG MOVE ENDS EVERYTHING ⚠️</div>
+
+  <!-- Competitor ghost bar -->
+  <div class="ghost-bar" id="ghostBar">
+    <div class="ghost-avatar">👤</div>
+    <span class="ghost-name" id="ghostName">Alex R.</span>
+    <span class="ghost-action" id="ghostAction">&nbsp;is playing round 3 — ahead of you</span>
+    <span class="ghost-score" id="ghostScore">Score: 312</span>
+  </div>
+
+  <div class="game-header">
+    <div>
+      <div class="hdr-brand">MATO REALTY</div>
+      <div class="hdr-round-lbl" id="roundLabel">Round 1 of 12</div>
+    </div>
+    <div class="hdr-center">
+      <div class="hdr-title" id="playerTitle">New Agent</div>
+      <div class="hdr-dna" id="dnaLabel">Your path is forming...</div>
+    </div>
+    <div class="hdr-right">
+      <button class="hdr-btn gold" onclick="openStore()">🛍 Store</button>
+    </div>
+  </div>
+
+  <div class="round-track" id="roundTrack"></div>
+  <div class="dna-bar"><div class="dna-hero" id="dnaHero" style="flex:1"></div><div class="dna-villain" id="dnaVillain" style="flex:1"></div><div class="dna-hybrid" id="dnaHybrid" style="flex:1"></div></div>
+
+  <div class="stats-bar">
+    <div class="si"><div class="si-lbl">Cash</div><div class="si-val" id="sCash">$50K</div></div>
+    <div class="si"><div class="si-lbl">Rep</div><div class="si-val" id="sRep">50</div><div class="sbar"><div class="sb" id="bRep" style="width:50%;background:#2196F3"></div></div></div>
+    <div class="si"><div class="si-lbl">Nego</div><div class="si-val" id="sNego">30</div><div class="sbar"><div class="sb" id="bNego" style="width:30%;background:#9C27B0"></div></div></div>
+    <div class="si"><div class="si-lbl">Mktg</div><div class="si-val" id="sMktg">20</div><div class="sbar"><div class="sb" id="bMktg" style="width:20%;background:#FF9800"></div></div></div>
+    <div class="si"><div class="si-lbl">Network</div><div class="si-val" id="sNet">25</div><div class="sbar"><div class="sb" id="bNet" style="width:25%;background:#00BCD4"></div></div></div>
+    <div class="si"><div class="si-lbl">Risk</div><div class="si-val" id="sRisk">10</div><div class="sbar"><div class="sb" id="bRisk" style="width:10%;background:#F44336"></div></div></div>
+    <div class="si"><div class="si-lbl">Deals</div><div class="si-val" id="sDeals">0</div></div>
+    <div class="si"><div class="si-lbl">Streak</div><div class="si-val" id="sStreak" style="color:var(--gold)">0</div></div>
+  </div>
+
+  <!-- Fake watcher reactions -->
+  <div class="watchers-bar" id="watchersBar">
+    <div class="watcher-avatars" id="watcherAvatars"></div>
+    <span id="watcherCount" style="margin-left:8px;">0 agents watching this round</span>
+    <div class="watchers-reaction" id="watcherReactions"></div>
+  </div>
+
+  <div class="game-body" id="gameBody">
+    <div class="scenario-col" id="scenarioArea"></div>
+    <div class="npc-panel" id="npcPanel">
+      <div class="npc-panel-hdr">
+        <div class="npc-panel-title">Your Team</div>
+        <div class="npc-panel-hint">Tap to consult</div>
+      </div>
+      <div id="npcPanelCards"></div>
+      <div class="npc-memory" id="npcMemory" style="display:none;">
+        <div class="npc-memory-title">📝 This game, so far</div>
+        <div id="npcMemoryItems"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STORE ═══ -->
+<div class="screen" id="store-screen">
+  <div class="store-hdr">
+    <button class="back-btn" onclick="closeStore()">← Back</button>
+    <div class="store-title">The Arena Store</div>
+    <div class="store-cash" id="storeCash">$50K</div>
+  </div>
+  <div class="store-cats" id="storeCats"></div>
+  <div class="store-grid" id="storeGrid"></div>
+</div>
+
+<!-- ═══ END ═══ -->
+<div class="screen" id="end-screen">
+  <div class="end-card">
+    <div class="end-label">Your Verdict</div>
+    <div class="end-rank" id="endRank">New Agent</div>
+    <div class="end-path-badge" id="endPathBadge">Path Revealed</div>
+    <div class="end-roast" id="endRoast">The market has spoken.</div>
+    <div class="score-line">Score: <span id="endScore">0</span> pts &nbsp;|&nbsp; Best Streak: <span id="endBestStreak">0</span>🔥</div>
+
+    <!-- Viral Career Card -->
+    <div class="career-card-wrap">
+      <div style="font-size:10px;letter-spacing:2px;color:rgba(245,245,240,.3);text-transform:uppercase;margin-bottom:10px;">📤 Your Career Card — Screenshot & Share</div>
+      <div class="career-card-inner" id="careerCard">
+        <div class="career-card-score" id="ccScore">0 pts</div>
+        <div class="career-card-brand">MATO REALTY LLC · OFFER WARS</div>
+        <div class="career-card-name" id="ccTitle">New Agent</div>
+        <div class="career-card-title" id="ccPath">Undefined Path</div>
+        <div class="career-card-stats">
+          <div class="career-card-stat"><div class="career-card-stat-val" id="ccCash">$0</div><div class="career-card-stat-lbl">Cash</div></div>
+          <div class="career-card-stat"><div class="career-card-stat-val" id="ccDeals">0</div><div class="career-card-stat-lbl">Deals</div></div>
+          <div class="career-card-stat"><div class="career-card-stat-val" id="ccRep">0</div><div class="career-card-stat-lbl">Rep</div></div>
+          <div class="career-card-stat"><div class="career-card-stat-val" id="ccStreak">0🔥</div><div class="career-card-stat-lbl">Streak</div></div>
+        </div>
+        <div class="career-card-dna" id="ccDna"></div>
+        <div class="career-card-quote" id="ccQuote">"The market has spoken."</div>
+      </div>
+      <div class="career-card-actions">
+        <button class="end-btn viral" onclick="shareResult()" style="padding:9px 18px;font-size:12px;">📤 Copy & Share</button>
+        <button class="end-btn secondary" onclick="challengeFriend()" style="padding:9px 18px;font-size:12px;">⚔️ Challenge a Friend</button>
+      </div>
+    </div>
+
+    <!-- Most controversial decision -->
+    <div class="controversial-wrap" id="controversialWrap" style="display:none;">
+      <div class="controversial-title">🔥 Your Most Controversial Call</div>
+      <div class="controversial-desc" id="controversialDesc"></div>
+      <div class="controversial-badge" id="controversialBadge"></div>
+    </div>
+
+    <div class="end-grid">
+      <div class="es"><div class="es-val" id="endCash">$0</div><div class="es-lbl">Cash Earned</div></div>
+      <div class="es"><div class="es-val" id="endDeals">0</div><div class="es-lbl">Deals Closed</div></div>
+      <div class="es"><div class="es-val" id="endRep">0</div><div class="es-lbl">Reputation</div></div>
+    </div>
+
+    <div class="dna-end">
+      <div class="dna-end-label">Your Career DNA</div>
+      <div class="dna-track"><div class="dna-track-hero" id="etHero" style="flex:1"></div><div class="dna-track-hybrid" id="etHybrid" style="flex:1"></div><div class="dna-track-villain" id="etVillain" style="flex:1"></div></div>
+      <div class="dna-track-labels"><span>⚖️ Hero <span id="etHeroPct">33</span>%</span><span>🎯 Hybrid <span id="etHybridPct">33</span>%</span><span><span id="etVillainPct">33</span>% Villain 🦈</span></div>
+    </div>
+
+    <div class="end-actions">
+      <button class="end-btn primary" onclick="restartGame()">Play Again</button>
+      <button class="end-btn secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+    </div>
+    <div class="score-line" id="prevLine" style="display:none"></div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="outcomeOverlay">
+  <div class="oc-card">
+    <span class="oc-emoji" id="ocEmoji">✅</span>
+    <div class="oc-title" id="ocTitle">Done</div>
+    <div class="oc-path-reveal" id="ocPathReveal"></div>
+    <div class="oc-desc" id="ocDesc"></div>
+    <div class="chips" id="ocChips"></div>
+
+    <!-- What others chose -->
+    <div class="oc-majority" id="ocMajority">
+      <div class="oc-majority-title">How other agents played this round</div>
+      <div id="ocMajRows"></div>
+    </div>
+
+    <div class="streak-msg" id="streakMsg"></div>
+    <button class="next-btn" onclick="nextRound()">Next Round →</button>
+    <div class="next-preview" id="nextPreview"></div>
+  </div>
+</div>
+
+<div class="overlay" id="eventOverlay" style="z-index:600;">
+  <div class="ev-card">
+    <div class="ev-tag">⚡ Market Event</div>
+    <span class="ev-icon" id="evIcon">🌪</span>
+    <div class="ev-title" id="evTitle">Something Happened</div>
+    <div class="ev-desc" id="evDesc"></div>
+    <div class="chips" id="evChips" style="margin-bottom:14px;"></div>
+    <button class="ack-btn" onclick="ackEvent()">Got It</button>
+  </div>
+</div>
+
+<div class="lb-overlay" id="lbOverlay">
+  <div class="lb-card">
+    <div class="lb-hd"><div class="lb-title">🏆 Leaderboard</div><button class="lb-close" onclick="hideLeaderboard()">✕</button></div>
+    <div id="lbContent"></div>
+    <div class="daily-sect"><div class="daily-lbl">Today's Best</div><div id="dailyBest" style="font-size:13px;color:var(--gold);"></div></div>
+  </div>
+</div>
+
+<div class="cfwrap" id="cfWrap"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════
+
+const NPCS = {
+  becky:{id:'becky',name:'Becky Mato',role:'Broker & Compliance Mentor',emoji:'👩‍💼',color:'#2196F3',
+    intro:"22 years in this market. I watch out for agents on my team — and I'm watching you.",
+    topics:[
+      {id:'advice',label:'Get compliance advice',cost:null,lines:["Always get it in writing. Every. Single. Time.","The moment you skip the paperwork is the moment your license is at risk.","Document before, during, and after. Your file is your defense."],bonus:null},
+      {id:'review',label:'Ask Becky to review your deals',cost:2000,line:"I'll go through everything. Worth every dollar.",bonus:{risk:-15,rep:5},bonusLabel:'Risk -15, Rep +5'},
+      {id:'legal',label:'Ask about dual agency',cost:null,lines:["Dual agency is legal but it's a minefield. Full written disclosure is non-negotiable.","Get both parties to sign informed consent. No exceptions.","I've seen agents lose their license because they thought a verbal okay was enough."],bonus:null},
+      {id:'mentor',label:'Request formal mentorship ($5K)',cost:5000,line:"I don't take just anyone. But I'll take you. Pay attention.",bonus:{nego:8,rep:10,risk:-10},bonusLabel:'Nego +8, Rep +10, Risk -10'},
+    ]},
+  nathalia:{id:'nathalia',name:'Nathalia Mato',role:'Luxury Strategy Specialist',emoji:'💎',color:'#9C27B0',
+    intro:"I work the $2M-plus market exclusively. If you want to play in this arena, think differently.",
+    topics:[
+      {id:'luxury',label:'How do I break into luxury?',cost:null,lines:["Stop thinking in percentages. Think in relationships.","Luxury clients don't want an agent. They want a trusted advisor.","Start by attending charity events, art shows — anything that puts you in the same room."],bonus:null},
+      {id:'presentation',label:'Nail my listing presentation ($3K)',cost:3000,line:"I'll build you a custom deck. Navy blue, gold accents. Unforgettable.",bonus:{rep:12,nego:8},bonusLabel:'Rep +12, Nego +8'},
+      {id:'pricing',label:'Luxury pricing strategy',cost:null,lines:["Never anchor on comps alone. The right buyer pays for the story.","What's the narrative of this property? That's your price justification.","Price 5% higher than data with a story that supports every dollar."],bonus:null},
+      {id:'colisting',label:'Co-list on a luxury deal ($0 upfront)',cost:null,line:"I'll come in as the luxury strategist. We split 50-50. Fair?",bonus:{cash:15000,rep:15,network:10},bonusLabel:'Instant $15K + Rep +15'},
+    ]},
+  issey:{id:'issey',name:'Issey de los Reyes',role:'Marketing & Content Director',emoji:'📱',color:'#FF9800',
+    intro:"I turn listings into content, agents into brands. Need eyeballs? I'm your guy.",
+    topics:[
+      {id:'social',label:'Build my social media strategy',cost:null,lines:["Post 4x a week minimum. Behind the scenes, client wins, market updates.","Don't sell on social. Educate and entertain. The DMs will come.","Video > everything. Even a shaky iPhone Reel beats a polished photo."],bonus:null},
+      {id:'campaign',label:'Run a listing campaign ($4K)',cost:4000,line:"Geo-targeted ads, a Reel, YouTube walkthrough. Let's go viral.",bonus:{mktg:18,network:10,rep:6},bonusLabel:'Mktg +18, Network +10, Rep +6'},
+      {id:'brand',label:'Personal branding session ($6K)',cost:6000,line:"New headshots, bio, color palette, tagline. You'll look like a $10M agent on day one.",bonus:{rep:15,mktg:12},bonusLabel:'Rep +15, Mktg +12'},
+      {id:'viral',label:'How do I make a listing go viral?',cost:null,lines:["Hook in the first 2 seconds. Not the address — the story.","'This kitchen sold a marriage' outperforms '3BR/2BA in Naples' every time.","Post when buyers are doom-scrolling — 7PM weekdays, 10AM weekends."],bonus:null},
+    ]},
+  deliga:{id:'deliga',name:'Deliga Boitel',role:'TC & Referral Connector',emoji:'🤝',color:'#4CAF50',
+    intro:"I keep deals alive. TC work, referral network, the behind-the-scenes agents forget. You need me.",
+    topics:[
+      {id:'tc_help',label:'Get help coordinating my deal ($1.5K)',cost:1500,line:"Send me the file. I'll handle timelines, docs, follow-ups — and keep everyone calm.",bonus:{risk:-12,nego:5,deals:1},bonusLabel:'Risk -12, Nego +5, +1 Deal'},
+      {id:'referrals',label:'Access the referral network ($3K)',cost:3000,line:"28 active buyers right now. You get an intro to 5. Show them you're worth it.",bonus:{network:20,cash:8000},bonusLabel:'Network +20, Cash +$8K'},
+      {id:'tc_advice',label:'Transaction coordination tips',cost:null,lines:["Never let a deadline pass without a written status update to all parties.","I create a master timeline the day escrow opens. Every contingency mapped.","Most deals die from communication gaps. My job is to be the bridge."],bonus:null},
+      {id:'investors',label:'Connect me with cash investors ($5K)',cost:5000,line:"6 cash buyers active in Naples right now. One intro can change your year.",bonus:{cash:20000,network:15,deals:1},bonusLabel:'Cash +$20K, Network +15, +1 Deal'},
+    ]}
+};
+
+const SCENARIOS=[
+  {id:'s1',title:'Your First Listing',context:`You just got your first listing appointment — a 3-bed in East Naples. The seller is excited and emotional. They inherited the home from their mother and believe it's worth $650K. You ran the comps. It's $495K, maybe $510K with good staging.\n\nThey're watching you closely. This is the moment that defines whether you're their agent or just another person who told them what they wanted to hear.`,stakes:'Your first impression as an agent. Your reputation starts here.',npcs:['becky'],cliffhanger:'Next up: A dual agency situation that could double your commission — or destroy your license.',choices:[{text:'Be honest. Walk through the comps side by side and explain why $510K is the right number.',out:{cash:12000,rep:10,nego:4,deals:1,risk:-3,emoji:'⭐',title:'The Truth Teller',desc:'They trusted you. Listed at $519K, sold in 14 days at $512K. Glowing Google review plus a referral from their neighbor.',type:'hero'}},{text:'Tell them $630K so they feel good and you get the listing. Plan to reduce quietly after 45 days.',out:{cash:3000,rep:-12,risk:10,emoji:'😬',title:'The Bait & Switch',desc:'It sat for 60 days. They fired you. The next agent listed at $499K and sold in a week. Your name is now a cautionary tale.',type:'villain'}},{text:'Suggest $549K as a "test price" — frame it as strategic with a planned reduction built in.',out:{cash:9000,rep:3,nego:2,deals:1,risk:2,emoji:'🎯',title:'The Compromiser',desc:'Sold at $531K in 31 days. Client was okay with it. Not thrilled. You got paid, barely kept the relationship.',type:'hybrid'}},{text:"Agree to whatever they say. You need the listing.",out:{cash:0,rep:-8,risk:14,emoji:'🤦',title:'The Yes Agent',desc:"Listing expired. 2-star review. You now have one review and it's 2 stars. Welcome to real estate.",type:'bad'}}]},
+  {id:'s2',title:'The Dual Agency Trap',context:`You're representing a seller on a $1.15M waterfront condo. Deal is going well. Then — the buyer's agent quit the industry yesterday. The buyer calls you directly.\n\n"Can you just represent both of us? I trust you. It'll make things easier."\n\nNathalia is watching. So is your broker. The commission would double — but so would the liability.`,stakes:'Double commission vs. fiduciary disaster.',npcs:['becky','nathalia'],cliffhanger:'Next: 1.2M viral views on your listing — but there\'s something wrong with the sink.',choices:[{text:'Full written dual agency disclosure to both parties. Get consent signed before proceeding.',out:{cash:26000,rep:12,nego:5,deals:1,risk:-4,emoji:'🤝',title:'By The Book',desc:'Both parties felt protected. Deal closed cleanly. Both sent you referrals. Compliance file: spotless.',type:'hero'}},{text:"Take both sides. Don't disclose anything extra. Steer the buyer slightly higher.",out:{cash:42000,rep:-18,risk:22,deals:1,emoji:'⚠️',title:'Double-Dip',desc:'Deal closed. Then the buyer found out. Then the board found out. 30 days to respond to a formal inquiry.',type:'villain'}},{text:'Disclose dual agency fully, bring in a neutral TC to handle communications.',out:{cash:30000,rep:8,nego:3,deals:1,risk:1,emoji:'💰',title:'Calculated Play',desc:'TC kept things clean. Both sides happy. You netted $30K and a reputation for doing it right.',type:'hybrid'}},{text:"Just tell everyone you're being 'neutral' and hope nobody asks.",out:{cash:12000,rep:-16,risk:28,emoji:'💣',title:'Time Bomb',desc:"The deal closed. The bomb is ticking. Someone will figure it out. They always do.",type:'bad'}}]},
+  {id:'s3',title:'Gone Viral — Wrong Way',context:`Your listing at 211 Pelican Bay just hit 1.2M views on TikTok. The comments are wild. 40 showing requests.\n\nBut here's the problem: during your walkthrough last week, you saw what looked like water damage under the kitchen sink. The seller said "it's nothing." You're not sure it's been fixed properly.\n\nIssey is texting you: "RIDE THE WAVE BRO 🔥"`,stakes:'Disclosure laws vs. the hottest listing in your career.',npcs:['issey','becky'],cliffhanger:'Next: Your buyer client just bought a house — with a different agent.',choices:[{text:'Pause showings. Hire a licensed inspector. Disclose everything properly in writing.',out:{cash:19000,rep:18,nego:3,deals:1,risk:-8,emoji:'🏆',title:'Full Disclosure King',desc:'Clean bill of health from inspector. Sold in 6 days above ask. Becky personally complimented you.',type:'hero'}},{text:'Schedule all 40 showings. If asked about the sink, say the seller assured you it was fixed.',out:{cash:0,rep:-22,risk:32,emoji:'⚖️',title:'The Concealer',desc:'Three buyers had inspections. Significant moisture damage found. All three walked. Formal investigation opened.',type:'villain'}},{text:'Disclose the issue only to pre-qualified cash buyers who sign an acknowledgment.',out:{cash:16000,rep:9,mktg:4,deals:1,risk:3,emoji:'🎲',title:'Strategic Disclosure',desc:'Cash investor took it as-is. Technically compliant. Morally gray. You slept okay.',type:'hybrid'}},{text:"Post more content. 'Most viewed listing in Naples!' Ignore the sink.",out:{cash:0,rep:-14,risk:18,emoji:'🤡',title:'Content Clown',desc:"A journalist wrote 'Going Viral for the Wrong Reasons.' Issey deleted his repost. The sink cost you everything.",type:'bad'}}]},
+  {id:'s4',title:'The Ghost Who Bought Anyway',context:`After 4 months and 22 showings, your buyer client — the Garcias — went silent. Completely ghosted you for 3 weeks.\n\nThen Deliga texts you: "Bro. The Garcias just closed on that house on Manatee Drive. You showed them that house TWICE. Different agent."\n\nYou have a signed buyer representation agreement. $880K sale. That's a $26K commission.`,stakes:'$26K commission, professional reputation, and your contract skills.',npcs:['deliga','becky'],cliffhanger:'Next: The Fed just raised rates 1.5% and every client is calling at once.',choices:[{text:'Review your BRA carefully. File a formal commission dispute with the local board.',out:{cash:14000,rep:6,nego:5,deals:1,emoji:'⚖️',title:'Protocol Player',desc:'Board ruled in your favor. $14K awarded. The other agent was censured. Becky used your case as a training example.',type:'hero'}},{text:"Call the buyer's new agent and threaten to 'make this loud' unless you get paid immediately.",out:{cash:8000,rep:-10,risk:14,emoji:'😤',title:'The Intimidator',desc:'Got partial payment to avoid the drama. But 3 agents in the market heard about it.',type:'villain'}},{text:'Ask Deliga to broker a quiet resolution between you, the other agent, and the buyers.',out:{cash:11000,rep:3,network:5,deals:1,risk:1,emoji:'📄',title:'Quiet Resolution',desc:'Deliga mediated. $11K recovered. Your bond with Deliga is stronger.',type:'hybrid'}},{text:"Post a vague story about 'buyers who waste your time.' Obviously them.",out:{cash:0,rep:-22,risk:8,emoji:'📢',title:'Petty Posting',desc:'Everyone knew exactly who you meant. The Garcias filed a harassment complaint.',type:'bad'}}]},
+  {id:'s5',title:'The Market Just Crashed',context:`In 48 hours, the Fed raised rates by 1.5%. Your phone won't stop ringing.\n\nYou have: 2 buyers in escrow, 1 seller about to list, 1 buyer looking at a $1.3M waterfront, and a fellow agent asking if she should cancel her vacation.\n\nEvery decision in the next 48 hours defines your reputation for the next 3 years.`,stakes:'Multiple relationships, multiple deals, one market crisis.',npcs:['nathalia','deliga'],cliffhanger:'Next: $3.5M Port Royal listing appointment — 14 hours to prepare.',choices:[{text:'Drop everything. Call every client personally. Restructure what you can.',out:{cash:22000,rep:20,nego:6,network:6,deals:2,risk:-6,emoji:'🏅',title:'Crisis Commander',desc:"Two escrows survived restructured terms. You're now the agent everyone calls in a crisis.",type:'hero'}},{text:"Focus only on the $1.3M waterfront. That's your biggest commission.",out:{cash:36000,rep:-14,risk:9,deals:1,emoji:'🍒',title:'Cherry Picker',desc:"Closed the big one. Two other clients left furious reviews. 'Available when it benefits him.'",type:'villain'}},{text:'Triage honestly. Save the two strongest deals. Be upfront with the weakest buyer.',out:{cash:25000,rep:10,nego:4,deals:2,risk:0,emoji:'🎯',title:'The Strategist',desc:'Two closings. One paused relationship preserved. Clean, profitable, respected.',type:'hybrid'}},{text:"Send a mass email saying 'rates changed, keep me posted.' Then wait.",out:{cash:0,rep:-10,risk:12,emoji:'📧',title:'The Broadcaster',desc:'Two deals fell apart. Clients felt like numbers. They found new agents.',type:'bad'}}]},
+  {id:'s6',title:'$3.5M Listing Appointment',context:`Tomorrow morning. 10AM. You're meeting the Hendersons at their $3.5M estate in Port Royal. Nathalia has been coaching you for this.\n\nThey've already interviewed two other agents — both luxury specialists. They want to see something different.\n\nThe commission is $105K. You have 14 hours to prepare.`,stakes:'Your first shot at Port Royal. You get one at-bat.',npcs:['nathalia','issey'],cliffhanger:'Next: A high-profile seller wants to go completely off-market. Becky is already texting.',choices:[{text:'Build a 32-page custom market analysis. Arrive early. Lead with data and their property story.',out:{cash:0,rep:16,nego:6,risk:-2,emoji:'📊',title:'The Prepared One',desc:'They signed with you on the spot. "The only agent who actually researched our home."',type:'hero'}},{text:'Rent a Porsche, get a blowout, wear the $4K suit. Walk in like you own Port Royal.',out:{cash:-3500,rep:4,risk:5,emoji:'🚗',title:'The Imposter',desc:"They could tell. You couldn't answer market questions. Listing went to someone who'd actually sold in Port Royal.",type:'villain'}},{text:'Call Nathalia tonight. Ask her to co-list as the luxury specialist. Walk in as a team.',out:{cash:0,rep:14,nego:4,network:10,emoji:'🤝',title:'Smart Alliance',desc:"They loved the team approach. Listing signed 50-50 with Nathalia. Your foot is in the luxury door.",type:'hybrid'}},{text:"Text them you're running 20 minutes late. Show up with a Starbucks.",out:{cash:0,rep:-12,risk:4,emoji:'😬',title:'Unprepared',desc:"They met with the third agent while waiting. Nathalia called it 'a gift to your competitors.'",type:'bad'}}]},
+  {id:'s7',title:'The Pocket Listing Problem',context:`A high-profile seller reaches out directly. They want to sell their $2.2M home completely off-market. No signs. No MLS. "My neighbors can't know."\n\nBecky has already sent you the Clear Cooperation Policy summary twice this week.\n\nOne of Deliga's investors has $2.5M cash ready. This could close in a week.`,stakes:'Speed, privacy, compliance — and $66K in commission.',npcs:['becky','deliga'],cliffhanger:"Next: The Porters called you 26 times in 9 days. And their offer just got accepted.",choices:[{text:"Get a written seller waiver. Follow Clear Cooperation to the letter. Bring Deliga's investor through proper channels.",out:{cash:38000,rep:14,nego:5,deals:1,risk:-6,emoji:'📋',title:'Compliance Champion',desc:"Clean, fast, compliant. Becky used your file as the office example of how to handle off-market correctly.",type:'hero'}},{text:"Close it with Deliga's investor. Skip the MLS, skip the waiver.",out:{cash:50000,rep:-12,risk:26,deals:1,emoji:'🌑',title:'Shadow Deal',desc:'Closed in 5 days. A competing buyer filed a Fair Housing complaint. Board inquiry opened. Becky found out in 24 hours.',type:'villain'}},{text:'One-week exclusive period with full seller consent in writing. MLS after if no deal.',out:{cash:40000,rep:9,deals:1,risk:3,emoji:'⏱',title:'Tactical Window',desc:"Deliga's investor closed in 4 days. Written consent protected you. Becky cautiously nodded.",type:'hybrid'}},{text:"Tell everyone in your network it's a pocket listing. More eyes, faster sale.",out:{cash:22000,rep:-7,risk:16,deals:1,emoji:'📣',title:'Loud Whisper',desc:'Five agents complained. Two filed formal objections. Pipeline now under board scrutiny.',type:'bad'}}]},
+  {id:'s8',title:'The Client from Hell',context:`The Porters. They've called you 26 times in 9 days. Screamed at you on three occasions. Called your broker twice. Sent a 2AM text that just said "WHAT IS HAPPENING."\n\nAnd yet — their offer was just accepted on a $925K home. You're 21 days from closing a $27.75K commission.`,stakes:"$27K commission vs. your sanity and your team's patience.",npcs:['deliga','becky'],cliffhanger:'Next: You just got a 1-star review from "Anonymous Buyer." It\'s false.',choices:[{text:'Set firm written communication boundaries. Create a deal update schedule. Enforce it kindly.',out:{cash:27000,rep:6,nego:7,deals:1,risk:-3,emoji:'🛡',title:'Boundary Setter',desc:'They respected it after two pushbacks. Deal closed. You deleted their number and slept for 11 hours.',type:'hero'}},{text:"Play to their ego. Tell them they're your most important client. Let them think they're running everything.",out:{cash:27000,rep:-4,risk:6,deals:1,emoji:'🎭',title:'The Puppet Master',desc:"Deal closed. They're asking you to help their daughter buy a condo. You've created a monster.",type:'villain'}},{text:'Hand the day-to-day to Deliga as your TC. Stay in the background.',out:{cash:24000,rep:4,network:4,deals:1,risk:1,emoji:'💼',title:'Smart Delegation',desc:'Deliga absorbed the chaos. Deal closed. They gave Deliga 5 stars. You got 4.',type:'hybrid'}},{text:"It's not worth it. Send them a termination of representation notice.",out:{cash:-2000,rep:-12,risk:7,emoji:'🔥',title:'Rage Quit',desc:"They sued for breach of fiduciary duty. Your broker settled for $2K.",type:'bad'}}]},
+  {id:'s9',title:'The 1-Star Grenade',context:`You close your Google Maps app and see it: a 1-star review from "Anonymous Buyer" saying you "concealed material facts and only cared about your commission."\n\nIt's false. You have documentation. But it's already been up for 12 hours and two people shared it on a local Facebook group.\n\nIssey is texting every 5 minutes.`,stakes:'Your online reputation. Every future client who Googles your name.',npcs:['issey','becky'],cliffhanger:"Next: Deliga slides you a napkin. On it: 34 names. Active buyers. $50M+ combined.",choices:[{text:'Respond professionally, dispute through Google, personally call 20 past clients for authentic reviews.',out:{rep:18,mktg:10,risk:-6,emoji:'⭐',title:'Reputation Warrior',desc:'Fake review removed after 6 days. 17 authentic 5-star reviews flooded in. Average jumped from 4.2 to 4.9.',type:'hero'}},{text:'Create 4 fake Google accounts and bury it with positive reviews immediately.',out:{rep:-22,risk:22,emoji:'💀',title:'Astroturfer',desc:'Google flagged the pattern in 48 hours. Your entire profile suspended. A journalist wrote about it.',type:'villain'}},{text:'Respond once, calmly and professionally, with factual context. Share documentation privately.',out:{rep:10,nego:3,risk:-4,emoji:'📩',title:'Measured Response',desc:'The reviewer updated to 3 stars after you shared your file. Not a win, but the fire is out.',type:'hybrid'}},{text:"Post a screenshot calling the reviewer a liar. 'I have receipts.'",out:{rep:-26,risk:15,emoji:'🤡',title:'Receipt Drama',desc:"Now you have 2 viral posts — the review and your response. Naples Real Estate Drama™.",type:'bad'}}]},
+  {id:'s10',title:"Deliga's Investor List",context:`Deliga slides you a napkin. On it: 34 names. Active buyers. Verified cash. $50M+ combined purchasing power. Naples, Bonita Springs, Marco Island.\n\n"Access fee is 30% of any commission I bring you," he says. "Non-negotiable. But I'll TC every deal for free."\n\nYou have 48 hours to decide.`,stakes:'The biggest opportunity in your career or the most expensive mistake.',npcs:['deliga','nathalia'],cliffhanger:'Next: The Rodriguez deal is falling apart. Inspection came back with $90K in issues.',choices:[{text:'Negotiate to 20% referral and 15% TC fee. Counter-propose. If he says no, walk.',out:{cash:28000,rep:9,network:16,nego:6,deals:2,emoji:'📈',title:'Smart Partner',desc:"Deliga respected the counteroffer. 2 deals in the first month. You're building your own database in parallel.",type:'hero'}},{text:'Accept, take the list, photograph every name and contact them directly — no referral fee.',out:{cash:42000,rep:-28,risk:32,deals:2,emoji:'🔴',title:'The Thief',desc:"You closed 2 deals without paying. Deliga found out in week 3. He broadcast your name to 14 other TCs. Your phone stopped ringing.",type:'villain'}},{text:'Accept 30% for 6 months. Use the volume to build credibility, then renegotiate.',out:{cash:20000,rep:11,network:22,deals:3,risk:2,emoji:'💪',title:'The Grinder',desc:'3 deals. $20K net. Sphere tripled. At month 6 you renegotiated to 22%. Deliga called it "earned."',type:'hybrid'}},{text:"Pass. You don't need anyone's list.",out:{network:-5,emoji:'🤷',title:'Too Proud',desc:"Deliga's list closed $9.2M this quarter in your market. None of it yours. He mentioned it casually at the next networking event.",type:'bad'}}]},
+  {id:'s11',title:'The Inspection Blowup',context:`The Rodriguez deal is falling apart in real time.\n\nInspection on their $975K home came back with $90K in deferred maintenance. Roof, HVAC, drainage. The buyer wants a $90K price reduction. The seller laughed and said "absolutely not." Both agents are now texting you at the same time.\n\nDeliga is already on standby.`,stakes:"$975K deal. Both sides dug in. You're the only bridge.",npcs:['deliga','becky'],cliffhanger:'Final Round approaching: A $6.8M Port Royal estate. An email just landed in your inbox.',choices:[{text:'Call both principals personally. Mediate a creative credit-plus-reduction structure.',out:{cash:24000,rep:14,nego:9,deals:1,risk:-4,emoji:'🛠',title:'The Deal Saver',desc:'$45K seller credit plus $8K price reduction. Both sides accepted. Becky said it was bold and correct.',type:'hero'}},{text:"Tell the buyer's agent the inspector is known for being overly aggressive. Suggest a re-inspection.",out:{cash:28000,rep:-11,risk:14,deals:1,emoji:'⚠️',title:'Inspector Basher',desc:"Deal closed. The inspector filed a defamation complaint. The buyer confirmed the issues were real.",type:'villain'}},{text:'Bring in a contractor for a real second opinion. Use that number as the negotiation anchor.',out:{cash:22000,rep:9,nego:5,deals:1,emoji:'🔧',title:'The Analyst',desc:'Contractor came in at $67K. All parties accepted. Clean close.',type:'hybrid'}},{text:"Tell both agents to 'figure it out' and check back when they have an answer.",out:{cash:0,rep:-14,risk:10,emoji:'🚪',title:'The Ghost',desc:'Deal died in 4 days. Buyer walked. Seller relisted with a different agent.',type:'bad'}}]},
+  {id:'s12',title:'The $6.8M Finale',context:`An email arrives at 9:17PM on a Tuesday.\n\n"We're interviewing agents for our Port Royal estate listing. $6.8M asking. Media attention expected. We've heard your name from two separate sources. Would you be available Thursday at 2PM?"\n\nYou stare at the screen for 45 seconds.\n\nBecky. Nathalia. Issey. Deliga. Your entire journey has led here.`,stakes:'The biggest listing of your career. Everything on the line.',npcs:['becky','nathalia','issey','deliga'],cliffhanger:null,choices:[{text:'Assemble your full team. Becky on compliance, Nathalia on strategy, Issey on media, Deliga on TC.',out:{cash:90000,rep:28,nego:12,mktg:12,network:18,deals:2,risk:-12,emoji:'👑',title:'THE LEGEND',desc:"Sold in 16 days at $6.95M — above ask. Every major real estate account in Southwest Florida covered it. You've arrived.",type:'hero'}},{text:"Go alone. 100% commission. You built this.",out:{cash:60000,rep:-18,risk:38,deals:1,emoji:'🐺',title:'Lone Wolf',desc:'Deal closed — barely. The sellers felt neglected. The media story focused on the drama, not the property.',type:'villain'}},{text:'Bring Nathalia as co-listing partner. Split the commission for flawless execution.',out:{cash:65000,rep:22,nego:9,network:20,deals:2,risk:-7,emoji:'🏰',title:'Empire Builder',desc:'The most elegant sale Port Royal has seen in 3 years. Two more $4M+ listings reached out within the week.',type:'hybrid'}},{text:"Reply 'sounds great, see you then' and prepare nothing special.",out:{cash:0,rep:-16,risk:12,emoji:'😰',title:'Unprepared Again',desc:'They cancelled 8 minutes before your appointment. A polite email explained they had gone in a different direction.',type:'bad'}}]}
+];
+
+const EVENTS=[
+  {icon:'🚀',title:'Viral Moment!',desc:'One of your listings hit 2.1M views on TikTok overnight. 52 new leads in your inbox.',changes:{cash:18000,rep:14,mktg:12,network:10}},
+  {icon:'📉',title:'Rate Spike Alert',desc:'The Fed just raised rates 0.75%. Every buyer in your pipeline is calling.',changes:{cash:-6000,rep:-4,risk:14}},
+  {icon:'⭐',title:'Referral Wave',desc:"Deliga blasted your name to his full network. 14 buyer leads came in within an hour.",changes:{rep:10,network:18,cash:6000}},
+  {icon:'📰',title:'Bad Press',desc:"A Naples Daily News blog called your recent listing 'stale and overpriced.'",changes:{rep:-14,mktg:-6}},
+  {icon:'💰',title:'Surprise Closing',desc:'A deal from 5 months ago just closed. You forgot about it entirely. $22K hit your account.',changes:{cash:22000,rep:4}},
+  {icon:'⚖️',title:'Lawsuit Threat',desc:'A former buyer is threatening to sue over alleged non-disclosure.',changes:{cash:-12000,risk:26,rep:-10}},
+  {icon:'💎',title:'Nathalia Calls',desc:"Nathalia personally coached you through a negotiation strategy for 2 hours. You leveled up.",changes:{nego:14,rep:10}},
+  {icon:'📱',title:"Issey's Campaign Fires",desc:"Issey ran an ad campaign and it hit. Your follower count tripled.",changes:{mktg:18,network:12,rep:6}},
+  {icon:'🏆',title:'Award Nomination',desc:"You've been nominated for Rising Agent of the Year by the Naples Board of Realtors.",changes:{rep:22,network:15,cash:3000}},
+  {icon:'🔥',title:"Competitor Implodes",desc:"Your biggest local competitor got suspended. Their clients are calling every agent in Naples.",changes:{cash:14000,network:16,rep:9}},
+];
+
+const STORE_ITEMS=[
+  {id:'coaching',cat:'Training',name:'Elite 1-on-1 Coaching',cost:8000,rarity:'rare',emoji:'🎓',desc:'Top producer. Weekly calls. Real tactics, not fluff.',boosts:{nego:12,rep:5}},
+  {id:'mastermind',cat:'Training',name:'Agent Mastermind Group',cost:15000,rarity:'epic',emoji:'🧠',desc:'6-figure agents. Monthly sessions.',boosts:{nego:8,network:15,rep:8}},
+  {id:'scripts',cat:'Training',name:'Objection Scripts Library',cost:3000,rarity:'common',emoji:'📝',desc:"An answer for every 'I need to think about it.'",boosts:{nego:8}},
+  {id:'ads',cat:'Marketing',name:'Facebook/IG Ad Campaigns',cost:5000,rarity:'common',emoji:'📱',desc:'Geo-targeted, lead-generating.',boosts:{mktg:10,network:5}},
+  {id:'billboard',cat:'Marketing',name:'US-41 Billboard',cost:12000,rarity:'rare',emoji:'🪧',desc:'Your face. 40 feet. The highway.',boosts:{mktg:20,rep:10}},
+  {id:'videog',cat:'Marketing',name:'Luxury Videographer',cost:9000,rarity:'epic',emoji:'🎬',desc:'Cinematic listing videos.',boosts:{mktg:15,rep:8}},
+  {id:'assistant',cat:'Team',name:'Executive Assistant',cost:7000,rarity:'common',emoji:'👤',desc:'Takes 40% of the chaos off your plate.',boosts:{nego:5,network:8}},
+  {id:'isa',cat:'Team',name:'ISA (Lead Caller)',cost:10000,rarity:'rare',emoji:'📞',desc:'200 calls a day so you never have to.',boosts:{network:15,cash:8000}},
+  {id:'crm',cat:'Tools',name:'Premium CRM System',cost:4000,rarity:'common',emoji:'💻',desc:'Track every lead. Never miss a follow-up.',boosts:{network:10,nego:3}},
+  {id:'automation',cat:'Tools',name:'Marketing Automation Suite',cost:8000,rarity:'rare',emoji:'🤖',desc:'Emails, texts, postcards — on autopilot.',boosts:{mktg:15,network:8}},
+  {id:'watch',cat:'Flex',name:'Patek Philippe Timepiece',cost:20000,rarity:'epic',emoji:'⌚',desc:'Clients notice. Banks notice.',boosts:{rep:15,nego:5}},
+  {id:'car',cat:'Flex',name:'Black Tesla Model S',cost:35000,rarity:'legendary',emoji:'🚗',desc:'Arrive in silence. Leave in style.',boosts:{rep:20,network:10,mktg:10}},
+  {id:'legal',cat:'Protection',name:'Attorney Retainer',cost:15000,rarity:'rare',emoji:'⚖️',desc:'One lawsuit costs 10x more than this.',boosts:{risk:-20,rep:5}},
+  {id:'eando',cat:'Protection',name:'E&O Insurance Upgrade',cost:6000,rarity:'common',emoji:'🛡',desc:'Errors & Omissions. Sleep better.',boosts:{risk:-15}},
+  {id:'compliance',cat:'Protection',name:'Compliance Audit Service',cost:9000,rarity:'epic',emoji:'📋',desc:"Becky Mato's personal recommendation.",boosts:{risk:-25,rep:8}},
+];
+
+const TITLES={hero:['New Agent','Trusted Advisor','Market Leader','Realtor Legend'],villain:['Hustler','Deal Shark','Shadow Closer','Mafia Leader'],hybrid:['Operator','Power Broker','Empire Builder'],neutral:['New Agent','Rising Agent','Established Agent','Top Producer']};
+const TITLE_ROASTS={'New Agent':"You showed up. That's already more than some.",'Hustler':"Commissions over everything. Your ethics are... flexible.",'Trusted Advisor':"Clients call you back. Voluntarily. Rare.",'Deal Shark':"You'd close a deal at your own birthday party.",'Operator':"Systems. Strategy. Results.",'Market Leader':"Your name gets dropped at listing appointments.",'Shadow Closer':"You operate in spaces most agents don't know exist.",'Power Broker':"You move markets. Markets move for you.",'Rising Agent':"People are starting to notice. Don't blow it now.",'Established Agent':"Solid. Respectable. You've earned your place.",'Realtor Legend':"They'll study your deals in continuing education classes.",'Empire Builder':"You built something that runs without you. That's real power.",'Mafia Leader':"The board has a file on you. The market fears your name. Both.",'Top Producer':"Numbers don't lie. Neither do you — usually."};
+const PATH_COLORS={hero:'#2196F3',villain:'#E53935',hybrid:'#9C27B0',neutral:'#C9A84C'};
+
+// Ghost competitor names and actions
+const GHOST_NAMES=['Alex R.','Sarah K.','Marcus T.','Jamie L.','Priya N.','Tyler B.','Chen W.','Fatima A.'];
+const GHOST_ACTIONS=['is playing round','just closed a deal on round','crushed the ethics test on round','went villain on round','took the safe route on round'];
+
+// Fake majority data (weighted to feel realistic)
+function fakeMajority(choiceCount,chosenIdx){
+  const weights=[[42,18,28,12],[38,22,25,15],[45,15,30,10],[40,20,25,15]];
+  const base=weights[chosenIdx%4];
+  const pcts=base.map((v,i)=>i===chosenIdx?Math.max(v,30):v);
+  const total=pcts.reduce((a,b)=>a+b,0);
+  return pcts.map(v=>Math.round(v/total*100));
+}
+
+// Watcher emojis
+const WATCHER_EMOJIS=['😮','🔥','👀','💀','😬','🤌','⚡','🎯'];
+const WATCHER_NAMES=['AK','SM','TC','LR','PD','MB','CF','YO','NW','JB'];
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+const DEFAULT=()=>({
+  cash:50000,rep:50,nego:30,mktg:20,network:25,risk:10,deals:0,
+  heroC:0,villainC:0,hybridC:0,
+  round:0,ownedItems:[],totalRounds:12,timerSec:20,
+  queue:[],scandalized:false,prevScore:null,
+  streak:0,bestStreak:0,
+  npcCooldown:{becky:0,nathalia:0,issey:0,deliga:0},
+  memory:[],controversial:null,gameMode:'normal',
+  choiceHistory:[]
+});
+
+let G=DEFAULT();
+let timerID=null;
+let currentScenario=null;
+let storeCat='All';
+let evCallback=null;
+let choiceLocked=false;
+let watcherInterval=null;
+let ghostInterval=null;
+
+// ══════════════════════════════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════════════════════════════
+function save(){try{localStorage.setItem('owG3',JSON.stringify(G));}catch(e){}}
+function load(){try{const s=localStorage.getItem('owG3');if(s){G={...DEFAULT(),...JSON.parse(s)};return true;}}catch(e){}return false;}
+function clearSave(){try{localStorage.removeItem('owG3');}catch(e){}}
+function saveScore(){
+  try{
+    const sc=calcScore();
+    let lb=JSON.parse(localStorage.getItem('owLB')||'[]');
+    lb.push({score:sc,title:getTitle(),cash:G.cash,deals:G.deals,mode:G.gameMode,ts:Date.now()});
+    lb.sort((a,b)=>b.score-a.score);
+    localStorage.setItem('owLB',JSON.stringify(lb.slice(0,10)));
+    const today=new Date().toDateString();
+    const daily=JSON.parse(localStorage.getItem('owDaily')||'{}');
+    if(!daily[today]||daily[today].score<sc){daily[today]={score:sc,title:getTitle()};localStorage.setItem('owDaily',JSON.stringify(daily));}
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════
+function el(id){return document.getElementById(id);}
+function fmt(n){const abs=Math.abs(n),sign=n<0?'-':'';if(abs>=1000000)return sign+'$'+(abs/1000000).toFixed(1)+'M';if(abs>=1000)return sign+'$'+Math.round(abs/1000)+'K';return sign+'$'+abs;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function getDominantPath(){
+  const{heroC,villainC,hybridC}=G;const total=heroC+villainC+hybridC;
+  if(total<2)return'neutral';
+  if(heroC>villainC&&heroC>hybridC)return'hero';
+  if(villainC>heroC&&villainC>hybridC)return'villain';
+  if(hybridC>=heroC&&hybridC>=villainC)return'hybrid';
+  return'neutral';
+}
+function getTitle(){
+  const path=getDominantPath();const titles=TITLES[path]||TITLES.neutral;
+  const score=G.rep+G.deals*12+G.cash/4000;
+  if(score<18)return titles[0];if(score<55)return titles[1];if(score<110)return titles[2];return titles[3];
+}
+function calcScore(){
+  let base=Math.round(G.cash/1000+G.rep*2+G.deals*55+G.nego*3+G.mktg*2+G.network*2-G.risk*4+G.bestStreak*10);
+  if(G.gameMode==='speed')base=Math.round(base*1.3);
+  if(G.gameMode==='villain')base=Math.round(base*1.15);
+  if(G.gameMode==='hero')base=Math.round(base*1.2);
+  return base;
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));el(id).classList.add('active');}
+
+// ══════════════════════════════════════════════════════
+// START
+// ══════════════════════════════════════════════════════
+function startGame(mode){
+  const prev=G.prevScore;G=DEFAULT();G.prevScore=prev;G.gameMode=mode||'normal';
+  if(mode==='speed'){G.totalRounds=8;G.timerSec=10;}
+  G.queue=shuffled();clearSave();save();
+  showScreen('game-screen');updateHUD();
+  startGhostCompetitor();
+  startWatcherAnimation();
+  doNextRound();
+}
+function startDailyChallenge(){startGame('daily');}
+function continueGame(){showScreen('game-screen');updateHUD();startGhostCompetitor();startWatcherAnimation();doNextRound();}
+function restartGame(){const prev=G.prevScore;G=DEFAULT();G.prevScore=prev;el('scandalBanner').style.display='none';clearInterval(ghostInterval);clearInterval(watcherInterval);showScreen('start-screen');}
+function shuffled(){
+  const arr=[...SCENARIOS];
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr.slice(0,G.totalRounds);
+}
+
+// ══════════════════════════════════════════════════════
+// GHOST COMPETITOR
+// ══════════════════════════════════════════════════════
+function startGhostCompetitor(){
+  const name=GHOST_NAMES[Math.floor(Math.random()*GHOST_NAMES.length)];
+  let ghostRound=Math.max(1,G.round+(Math.random()>0.5?1:-1));
+  let ghostScore=Math.round(150+Math.random()*200);
+  el('ghostName').textContent=name;
+  updateGhost(name,ghostRound,ghostScore);
+  ghostInterval=setInterval(()=>{
+    if(Math.random()>0.7){ghostRound+=1;ghostScore+=Math.round(Math.random()*60-10);}
+    updateGhost(name,ghostRound,ghostScore);
+  },8000);
+}
+function updateGhost(name,round,score){
+  const action=GHOST_ACTIONS[Math.floor(Math.random()*GHOST_ACTIONS.length)];
+  el('ghostAction').textContent=` ${action} ${round}`;
+  el('ghostScore').textContent=`Score: ${score}`;
+}
+
+// ══════════════════════════════════════════════════════
+// WATCHER ANIMATIONS
+// ══════════════════════════════════════════════════════
+function startWatcherAnimation(){
+  updateWatchers();
+  watcherInterval=setInterval(updateWatchers,5000);
+}
+function updateWatchers(){
+  const count=Math.floor(18+Math.random()*40);
+  const avEl=el('watcherAvatars');
+  if(!avEl)return;
+  avEl.innerHTML=WATCHER_NAMES.slice(0,5).map(n=>`<div class="watcher-av">${n}</div>`).join('');
+  el('watcherCount').textContent=`${count} agents watching this round`;
+  if(Math.random()>0.5){
+    const reactions=el('watcherReactions');
+    const emoji=WATCHER_EMOJIS[Math.floor(Math.random()*WATCHER_EMOJIS.length)];
+    const r=document.createElement('span');r.className='wr';r.textContent=emoji;
+    reactions.appendChild(r);setTimeout(()=>{if(reactions.children.length>4)reactions.removeChild(reactions.firstChild);},300);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// HUD
+// ══════════════════════════════════════════════════════
+function updateHUD(){
+  el('sCash').textContent=fmt(G.cash);
+  el('sRep').textContent=clamp(G.rep,0,100);
+  el('sNego').textContent=clamp(G.nego,0,100);
+  el('sMktg').textContent=clamp(G.mktg,0,100);
+  el('sNet').textContent=clamp(G.network,0,100);
+  el('sRisk').textContent=clamp(G.risk,0,100);
+  el('sDeals').textContent=G.deals;
+  el('sStreak').textContent=G.streak+(G.streak>=3?'🔥':G.streak>=2?'✨':'');
+  el('bRep').style.width=clamp(G.rep,0,100)+'%';
+  el('bNego').style.width=clamp(G.nego,0,100)+'%';
+  el('bMktg').style.width=clamp(G.mktg,0,100)+'%';
+  el('bNet').style.width=clamp(G.network,0,100)+'%';
+  const rp=clamp(G.risk,0,100);
+  el('bRisk').style.width=rp+'%';el('bRisk').style.background=rp>70?'#E53935':rp>40?'#FF9800':'#F44336';
+  el('playerTitle').textContent=getTitle();
+  const path=getDominantPath();
+  const pathNames={hero:'⚖️ Hero Path forming',villain:'🦈 Villain Path forming',hybrid:'🎯 Hybrid Path forming',neutral:'Your path is forming...'};
+  el('dnaLabel').textContent=pathNames[path];
+  el('roundLabel').textContent=`Round ${G.round+1} of ${G.totalRounds}${G.gameMode!=='normal'?' · '+G.gameMode.toUpperCase():''}`;
+  const rt=el('roundTrack');rt.innerHTML='';
+  for(let i=0;i<G.totalRounds;i++){const d=document.createElement('div');d.className='rd'+(i<G.round?' done':i===G.round?' now':'');rt.appendChild(d);}
+  const tot=Math.max(1,G.heroC+G.villainC+G.hybridC);
+  el('dnaHero').style.flex=Math.max(0.1,G.heroC/tot*3);
+  el('dnaVillain').style.flex=Math.max(0.1,G.villainC/tot*3);
+  el('dnaHybrid').style.flex=Math.max(0.1,G.hybridC/tot*3);
+  const sc=el('storeCash');if(sc)sc.textContent=fmt(G.cash);
+  if(G.risk>=80&&!G.scandalized){G.scandalized=true;el('scandalBanner').style.display='block';}
+  // High risk pulsing
+  const gb=el('gameBody');if(gb)gb.classList.toggle('high-risk',rp>=70);
+  // Memory feed
+  updateMemoryFeed();
+}
+
+function animStat(id,delta){const e=el(id);if(!e)return;e.classList.remove('up','down');void e.offsetWidth;e.classList.add(delta>0?'up':'down');}
+function applyChanges(ch,animate=true){
+  if(ch.cash!==undefined)G.cash=Math.max(-999999,G.cash+ch.cash);
+  if(ch.rep!==undefined)G.rep=clamp(G.rep+ch.rep,0,100);
+  if(ch.nego!==undefined)G.nego=clamp(G.nego+ch.nego,0,100);
+  if(ch.mktg!==undefined)G.mktg=clamp(G.mktg+ch.mktg,0,100);
+  if(ch.network!==undefined)G.network=clamp(G.network+ch.network,0,100);
+  if(ch.risk!==undefined)G.risk=clamp(G.risk+ch.risk,0,100);
+  if(ch.deals!==undefined)G.deals=Math.max(0,G.deals+ch.deals);
+  updateHUD();
+  if(animate){
+    if(ch.cash&&ch.cash!==0)animStat('sCash',ch.cash);
+    if(ch.rep&&ch.rep!==0)animStat('sRep',ch.rep);
+    if(ch.nego&&ch.nego!==0)animStat('sNego',ch.nego);
+    if(ch.mktg&&ch.mktg!==0)animStat('sMktg',ch.mktg);
+    if(ch.network&&ch.network!==0)animStat('sNet',ch.network);
+    if(ch.risk&&ch.risk!==0)animStat('sRisk',ch.risk);
+    if(ch.deals&&ch.deals!==0)animStat('sDeals',ch.deals);
+  }
+  save();
+}
+
+// ══════════════════════════════════════════════════════
+// MEMORY FEED
+// ══════════════════════════════════════════════════════
+function addMemory(text,sentiment){
+  G.memory.push({text,sentiment});if(G.memory.length>6)G.memory.shift();
+}
+function updateMemoryFeed(){
+  const mem=el('npcMemory');const items=el('npcMemoryItems');if(!mem||!items)return;
+  if(G.memory.length===0){mem.style.display='none';return;}
+  mem.style.display='block';
+  items.innerHTML=G.memory.slice(-4).reverse().map(m=>`<div class="memory-item ${m.sentiment||''}">${m.text}</div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// ROUND FLOW
+// ══════════════════════════════════════════════════════
+function doNextRound(){
+  if(G.cash<-50000){endGame('bankrupt');return;}
+  if(G.risk>=100){endGame('scandal');return;}
+  if(G.round>=G.totalRounds){endGame('complete');return;}
+  if(G.round>1&&Math.random()<0.28)showEvent(()=>showScenario());
+  else showScenario();
+}
+
+function showScenario(){
+  if(G.round>=G.queue.length){endGame('complete');return;}
+  currentScenario=G.queue[G.round];
+  choiceLocked=false;
+  renderScenario(currentScenario);
+  renderNpcPanel(currentScenario);
+  startTimer();
+}
+
+function renderScenario(sc){
+  const pathColor=G.round>3?PATH_COLORS[getDominantPath()]||'#C9A84C':'#C9A84C';
+  const letters=['A','B','C','D'];
+  
+  // Check for consequence callback (memory reference)
+  const lastBad=G.memory.find(m=>m.sentiment==='bad');
+  const consequenceBanner=lastBad&&G.round>2?`<div class="consequence-banner"><div class="consequence-banner-icon">⚠️</div><div><strong>Consequences carry forward.</strong> ${lastBad.text}</div></div>`:'';
+
+  // Social proof
+  const socialCount=Math.floor(1200+Math.random()*800);
+  const socialText=`${socialCount.toLocaleString()} agents have faced this scenario`;
+
+  const timerSecs=G.timerSec||20;
+  const choicesHtml=sc.choices.map((c,i)=>`
+    <button class="choice-btn" id="cb${i}" onclick="makeChoice(${i})">
+      <div class="choice-letter">${letters[i]}</div>
+      <div class="choice-content">
+        <div class="choice-text">${c.text}</div>
+        <div class="choice-majority" id="maj${i}"><div class="choice-majority-fill" id="majfill${i}"></div></div>
+        <div class="choice-majority-label" id="majlbl${i}"></div>
+      </div>
+    </button>`).join('');
+
+  el('scenarioArea').innerHTML=`
+    ${consequenceBanner}
+    <div class="sc-card">
+      <div class="sc-badge">
+        <span>Round ${G.round+1}</span>
+        ${G.gameMode!=='normal'?`<span class="sc-badge-pill" style="background:rgba(201,168,76,.15);color:var(--gold2);">${G.gameMode.toUpperCase()}</span>`:''}
+        ${G.streak>=2?`<span class="sc-badge-pill" style="background:rgba(201,168,76,.15);color:var(--gold2);">🔥 ${G.streak} Streak</span>`:''}
+        ${G.risk>=70?`<span class="sc-badge-pill" style="background:rgba(229,57,53,.15);color:#EF9A9A;">⚠️ High Risk</span>`:''}
+      </div>
+      <div class="sc-title">${sc.title}</div>
+      <div class="sc-context">${sc.context.replace(/\n/g,'<br>')}</div>
+      <div class="sc-stakes">⚡ ${sc.stakes}</div>
+      <div class="timer-row">
+        <div class="timer-ring">
+          <svg class="t-svg" width="48" height="48" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3.5"/>
+            <circle id="tCircle" cx="26" cy="26" r="22" fill="none" stroke="${pathColor}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="0" style="transform:rotate(-90deg);transform-origin:26px 26px;transition:stroke-dashoffset 1s linear,stroke .3s;"/>
+          </svg>
+          <div class="t-txt" id="tTxt" style="color:${pathColor}">${timerSecs}</div>
+        </div>
+        <div class="timer-hint">Consult your team → or decide now.</div>
+      </div>
+    </div>
+    <div class="social-proof"><span class="sp-icon">👥</span>${socialText}</div>
+    <div class="choices-label">Choose Your Response</div>
+    <div class="choices">${choicesHtml}</div>
+    ${sc.cliffhanger?`<div class="cliffhanger show">⏭ Next up: ${sc.cliffhanger}</div>`:''}
+    <div style="height:24px;"></div>
+  `;
+}
+
+// ══════════════════════════════════════════════════════
+// NPC SIDE PANEL
+// ══════════════════════════════════════════════════════
+function renderNpcPanel(sc){
+  const activeNpcs=sc.npcs||[];
+  const container=el('npcPanelCards');
+  container.innerHTML=Object.values(NPCS).map(npc=>{
+    const isActive=activeNpcs.includes(npc.id);
+    const onCooldown=G.round<G.npcCooldown[npc.id];
+    return`<div class="npc-card ${npc.id}${!isActive?' irrelevant':''}" id="npcCard_${npc.id}">
+      <div class="npc-card-head" onclick="toggleNpcCard('${npc.id}')">
+        <div class="npc-av">${npc.emoji}</div>
+        <div class="npc-card-meta">
+          <div class="npc-card-name">${npc.name}</div>
+          <div class="npc-card-role">${npc.role}</div>
+        </div>
+        <div class="npc-avail-dot ${isActive&&!onCooldown?'on':'off'}"></div>
+        <div class="npc-chevron">${isActive?'›':'·'}</div>
+      </div>
+      <div class="npc-body" id="npcBody_${npc.id}">
+        ${!isActive?'<div class="npc-cooldown-msg">Not involved this round</div>':
+          onCooldown?`<div class="npc-cooldown-msg">💤 Back in ${G.npcCooldown[npc.id]-G.round} round(s)</div>`:
+          `<div class="npc-intro-bubble">"${npc.intro}"</div>
+          <div id="npcTopics_${npc.id}">${renderTopics(npc)}</div>`}
+      </div>
+    </div>`;
+  }).join('');
+  if(activeNpcs.length>0){const card=el('npcCard_'+activeNpcs[0]);if(card)card.classList.add('open');}
+}
+
+function renderTopics(npc){
+  return npc.topics.map(t=>`
+    <div class="npc-topic" onclick="useTopic('${npc.id}','${t.id}')">
+      <div class="npc-topic-label">${t.label}</div>
+      <div class="npc-topic-meta">
+        ${t.cost?`<span class="npc-topic-cost">${fmt(t.cost)}</span>`:'<span class="npc-topic-cost">Free</span>'}
+        ${t.bonus?`<span class="npc-topic-bonus">→ ${t.bonusLabel}</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function toggleNpcCard(nid){
+  const card=el('npcCard_'+nid);if(!card||card.classList.contains('irrelevant'))return;
+  const wasOpen=card.classList.contains('open');
+  document.querySelectorAll('.npc-card').forEach(c=>c.classList.remove('open'));
+  if(!wasOpen)card.classList.add('open');
+}
+
+function useTopic(nid,tid){
+  const npc=NPCS[nid];const topic=npc.topics.find(t=>t.id===tid);if(!topic)return;
+  if(topic.cost&&topic.cost>G.cash){showToast('Not enough cash!');return;}
+  if(topic.cost){G.cash-=topic.cost;floatIncome(-topic.cost);}
+  if(topic.bonus)applyChanges(topic.bonus);
+  G.npcCooldown[nid]=G.round+2;
+  const line=topic.line||(topic.lines&&topic.lines[Math.floor(Math.random()*topic.lines.length)])||'';
+  const topicsEl=el('npcTopics_'+nid);
+  if(topicsEl){topicsEl.innerHTML=`<div class="npc-response-bubble">"${line}"</div>${topic.bonus?`<div class="npc-applied-tag">✓ ${topic.bonusLabel} applied</div>`:''}<div class="npc-used-tag">On cooldown for 2 rounds</div>`;}
+  const card=el('npcCard_'+nid);if(card){const dot=card.querySelector('.npc-avail-dot');if(dot){dot.classList.remove('on');dot.classList.add('off');}}
+  save();
+  if(topic.bonus&&(topic.bonus.cash||0)>0)floatIncome(topic.bonus.cash);
+}
+
+// ══════════════════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════════════════
+function startTimer(){
+  clearInterval(timerID);let secs=G.timerSec||20;const C=138;
+  timerID=setInterval(()=>{
+    secs--;const tt=el('tTxt'),tc=el('tCircle');
+    if(tt)tt.textContent=secs;
+    if(tc){tc.style.strokeDashoffset=C*(1-secs/(G.timerSec||20));if(secs<=5){tc.style.stroke='#E53935';if(tt)tt.style.color='#E53935';}}
+    if(secs<=0){clearInterval(timerID);if(!choiceLocked)makeChoice(currentScenario.choices.length-1,true);}
+  },1000);
+}
+function stopTimer(){clearInterval(timerID);}
+
+// ══════════════════════════════════════════════════════
+// CHOICES
+// ══════════════════════════════════════════════════════
+function makeChoice(idx,timedOut=false){
+  if(choiceLocked)return;
+  choiceLocked=true;stopTimer();
+  const btn=el('cb'+idx);if(btn)btn.classList.add('selected');
+  for(let i=0;i<currentScenario.choices.length;i++){const b=el('cb'+i);if(b)b.classList.add('disabled');}
+
+  const choice=currentScenario.choices[idx];
+  const out=choice.out;const type=choice.out.type||'neutral';
+  if(type==='hero')G.heroC++;else if(type==='villain')G.villainC++;else if(type==='hybrid')G.hybridC++;
+  const goodChoice=(type==='hero'||type==='hybrid');
+  if(goodChoice){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);}else G.streak=0;
+
+  // Track for controversial detection
+  G.choiceHistory.push({scenarioTitle:currentScenario.title,choiceIdx:idx,choiceText:choice.text.substring(0,60)+'...',type,title:out.title});
+  
+  // Memory tracking
+  const memText=`Round ${G.round+1}: "${currentScenario.title}" — ${out.title}`;
+  addMemory(memText,type==='hero'||type==='hybrid'?'good':type==='villain'||type==='bad'?'bad':'');
+
+  // Track most controversial (villain choices or bad)
+  if((type==='villain'||type==='bad')&&!G.controversial){
+    G.controversial={title:currentScenario.title,choice:choice.text.substring(0,80),outTitle:out.title,type};
+  }
+
+  let riskMult=G.scandalized?1.5:1;
+  const ch={};const META=['emoji','title','desc','type'];
+  Object.entries(out).forEach(([k,v])=>{if(META.includes(k)||typeof v!=='number')return;ch[k]=(k==='risk')?Math.round(v*riskMult):v;});
+  applyChanges(ch);
+
+  // Show majority bars on choices
+  const pcts=fakeMajority(currentScenario.choices.length,idx);
+  const majorityIdx=pcts.indexOf(Math.max(...pcts));
+  for(let i=0;i<currentScenario.choices.length;i++){
+    const maj=el('maj'+i);const majFill=el('majfill'+i);const majLbl=el('majlbl'+i);
+    if(maj&&majFill&&majLbl){
+      maj.style.display='block';majLbl.style.display='block';
+      const col=i===idx?'#C9A84C':i===majorityIdx?'#2196F3':'rgba(255,255,255,.2)';
+      majFill.style.background=col;
+      setTimeout(()=>{majFill.style.width=pcts[i]+'%';},100+i*150);
+      majLbl.textContent=`${pcts[i]}% of agents${i===idx?' (you)':''}`;
+      majLbl.style.color=i===idx?'rgba(201,168,76,.7)':'rgba(245,245,240,.3)';
+    }
+    if(i===majorityIdx&&i!==idx){const b=el('cb'+i);if(b)b.classList.add('majority-winner');}
+  }
+
+  if((ch.cash||0)>12000)launchConfetti();
+  if((ch.rep||0)<-10||(ch.risk||0)>20)shakeScreen();
+  if(ch.cash&&ch.cash!==0)floatIncome(ch.cash);
+  G.round++;save();
+
+  setTimeout(()=>showOutcome(out,timedOut,type,idx,pcts),600);
+}
+
+function showOutcome(out,timedOut,type,chosenIdx,pcts){
+  el('ocEmoji').textContent=out.emoji||'✅';
+  el('ocTitle').textContent=timedOut?"Time's Up!":(out.title||'Done');
+  el('ocDesc').textContent=timedOut?"You hesitated too long. The worst option was chosen for you.":(out.desc||'');
+  const prEl=el('ocPathReveal');
+  const pathStyles={hero:'background:rgba(33,150,243,.2);border:1px solid rgba(33,150,243,.4);color:#64B5F6;',villain:'background:rgba(229,57,53,.2);border:1px solid rgba(229,57,53,.4);color:#EF9A9A;',hybrid:'background:rgba(156,39,176,.2);border:1px solid rgba(156,39,176,.4);color:#CE93D8;',bad:'background:rgba(255,111,0,.2);border:1px solid rgba(255,111,0,.4);color:#FFCC80;'};
+  if(type&&type!=='neutral'){prEl.style.cssText=pathStyles[type]||'';prEl.textContent=type==='hero'?'⚖️ Hero Move':type==='villain'?'🦈 Villain Move':type==='bad'?'💀 Risky Move':'🎯 Hybrid Move';prEl.style.display='inline-block';}else prEl.style.display='none';
+  const labels={cash:'💰 Cash',rep:'⭐ Rep',nego:'🤝 Nego',mktg:'📱 Mktg',network:'🌐 Network',risk:'⚠️ Risk',deals:'🏠 Deals'};
+  const chipsEl=el('ocChips');chipsEl.innerHTML='';
+  const META=['emoji','title','desc','type'];
+  Object.entries(out).forEach(([k,v])=>{if(META.includes(k)||typeof v!=='number')return;const chip=document.createElement('div');const isPos=(k==='risk')?v<0:v>0;chip.className='chip '+(isPos?'pos':'neg');chip.textContent=(v>0?'+':'')+(k==='cash'?fmt(v):v)+' '+(labels[k]||k);chipsEl.appendChild(chip);});
+  
+  // Majority breakdown
+  if(pcts&&currentScenario){
+    const letters=['A','B','C','D'];
+    const colors={hero:'#2196F3',villain:'#E53935',hybrid:'#9C27B0',bad:'#FF6F00',neutral:'#90A4AE'};
+    const majRows=el('ocMajRows');
+    if(majRows){
+      majRows.innerHTML=pcts.map((pct,i)=>{
+        const t=currentScenario.choices[i]?.out?.type||'neutral';
+        const col=colors[t]||'#90A4AE';
+        return`<div class="oc-maj-row">
+          <div class="oc-maj-letter" style="border-color:${col};color:${col};">${letters[i]}</div>
+          <div class="oc-maj-bar-wrap"><div class="oc-maj-bar" style="width:0%;background:${col};" data-w="${pct}"></div></div>
+          <div class="oc-maj-pct">${pct}%</div>
+          ${i===chosenIdx?'<div class="oc-maj-you">YOU</div>':''}
+        </div>`;
+      }).join('');
+      setTimeout(()=>{majRows.querySelectorAll('.oc-maj-bar').forEach(b=>{b.style.width=b.dataset.w+'%';});},100);
+    }
+  }
+
+  const sm=el('streakMsg');
+  if(G.streak>=3)sm.textContent=`🔥 ${G.streak} Deal Streak! Massive bonus`;
+  else if(G.streak>=2)sm.textContent=`✨ ${G.streak} Streak — keep going`;
+  else sm.textContent='';
+
+  // Next round cliffhanger
+  const np=el('nextPreview');
+  if(np&&G.round<G.queue.length&&currentScenario.cliffhanger){np.textContent=`⏭ ${currentScenario.cliffhanger}`;}
+  else if(np){np.textContent='';}
+
+  el('outcomeOverlay').classList.add('show');
+}
+
+function nextRound(){el('outcomeOverlay').classList.remove('show');doNextRound();}
+
+// ══════════════════════════════════════════════════════
+// EVENTS
+// ══════════════════════════════════════════════════════
+function showEvent(cb){
+  evCallback=cb;
+  const ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  el('evIcon').textContent=ev.icon;el('evTitle').textContent=ev.title;el('evDesc').textContent=ev.desc;
+  const chipsEl=el('evChips');chipsEl.innerHTML='';
+  const labels={cash:'💰 Cash',rep:'⭐ Rep',nego:'🤝 Nego',mktg:'📱 Mktg',network:'🌐 Network',risk:'⚠️ Risk',deals:'🏠 Deals'};
+  Object.entries(ev.changes).forEach(([k,v])=>{const chip=document.createElement('div');const isPos=(k==='risk')?v<0:v>0;chip.className='chip '+(isPos?'pos':'neg');chip.textContent=(v>0?'+':'')+(k==='cash'?fmt(v):v)+' '+(labels[k]||k);chipsEl.appendChild(chip);});
+  applyChanges(ev.changes);
+  if((ev.changes.cash||0)>0)floatIncome(ev.changes.cash);
+  if((ev.changes.rep||0)<-10)shakeScreen();
+  if((ev.changes.cash||0)>15000)launchConfetti();
+  el('eventOverlay').classList.add('show');
+}
+function ackEvent(){el('eventOverlay').classList.remove('show');if(evCallback){evCallback();evCallback=null;}}
+
+// ══════════════════════════════════════════════════════
+// STORE
+// ══════════════════════════════════════════════════════
+function openStore(){storeCat='All';renderStore();showScreen('store-screen');}
+function closeStore(){showScreen('game-screen');}
+function renderStore(){
+  const cats=['All','Training','Marketing','Team','Tools','Flex','Protection'];
+  el('storeCats').innerHTML=cats.map(c=>`<button class="cat-btn${storeCat===c?' active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  const items=storeCat==='All'?STORE_ITEMS:STORE_ITEMS.filter(i=>i.cat===storeCat);
+  el('storeGrid').innerHTML=items.map(item=>{
+    const owned=G.ownedItems.includes(item.id);const can=G.cash>=item.cost;
+    const boostHtml=Object.entries(item.boosts).map(([k,v])=>`<span class="bchip">${{cash:'💰',rep:'⭐',nego:'🤝',mktg:'📱',network:'🌐',risk:'⚠️'}[k]||'+'} ${v>0?'+':''}${v}</span>`).join('');
+    const btnCls=owned?'owned':can?'can':'broke';const btnTxt=owned?'✓ Owned':can?'Buy':"Can't Afford";
+    const onclick=owned||!can?'':` onclick="buyItem('${item.id}')"`;
+    return`<div class="si-card${item.rarity==='legendary'?' leg-glow':''}">
+      <div class="si-rar rar-${item.rarity}">${item.rarity.toUpperCase()} ${item.emoji}</div>
+      <div class="si-name">${item.name}</div><div class="si-desc">${item.desc}</div>
+      <div class="si-boosts">${boostHtml}</div>
+      <div class="si-footer"><div class="si-cost">${fmt(item.cost)}</div><button class="buy-btn ${btnCls}"${onclick}>${btnTxt}</button></div>
+    </div>`;
+  }).join('');
+  el('storeCash').textContent=fmt(G.cash);
+}
+function setCat(c){storeCat=c;renderStore();}
+function buyItem(id){
+  const item=STORE_ITEMS.find(i=>i.id===id);if(!item||G.ownedItems.includes(id)||G.cash<item.cost)return;
+  G.cash-=item.cost;G.ownedItems.push(id);
+  const boosts={...item.boosts};if(boosts.cash){G.cash+=boosts.cash;delete boosts.cash;}
+  Object.entries(boosts).forEach(([k,v])=>{if(k==='rep')G.rep=clamp(G.rep+v,0,100);if(k==='nego')G.nego=clamp(G.nego+v,0,100);if(k==='mktg')G.mktg=clamp(G.mktg+v,0,100);if(k==='network')G.network=clamp(G.network+v,0,100);if(k==='risk')G.risk=clamp(G.risk+v,0,100);});
+  floatIncome(-item.cost);updateHUD();save();renderStore();
+}
+
+// ══════════════════════════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════════════════════════
+function showLeaderboard(){
+  el('lbOverlay').classList.add('show');
+  let lb=[];try{lb=JSON.parse(localStorage.getItem('owLB')||'[]');}catch(e){}
+  const medals=['🥇','🥈','🥉'];
+  el('lbContent').innerHTML=lb.length===0
+    ?'<div style="color:rgba(245,245,240,.3);font-size:13px;padding:8px 0;">No scores yet. Be the first!</div>'
+    :lb.map((e,i)=>`<div class="lb-row"><div class="lb-medal">${medals[i]||i+1}</div><div class="lb-info"><div class="lb-name">${e.title}</div><div class="lb-sub">${fmt(e.cash||0)} · ${e.deals||0} deals${e.mode&&e.mode!=='normal'?' · '+e.mode:''}</div></div><div class="lb-pts">${e.score}pts</div></div>`).join('');
+  try{const daily=JSON.parse(localStorage.getItem('owDaily')||'{}');const today=new Date().toDateString();el('dailyBest').textContent=daily[today]?`${daily[today].title} — ${daily[today].score} pts`:'No score yet today.';}catch(e){}
+}
+function hideLeaderboard(){el('lbOverlay').classList.remove('show');}
+
+// ══════════════════════════════════════════════════════
+// END GAME
+// ══════════════════════════════════════════════════════
+function endGame(reason){
+  stopTimer();clearInterval(ghostInterval);clearInterval(watcherInterval);
+  const title=getTitle();const score=calcScore();const prev=G.prevScore;
+  G.prevScore=score;saveScore();
+
+  el('endRank').textContent=title;
+  const path=getDominantPath();
+  const pColors={hero:'#64B5F6',villain:'#EF9A9A',hybrid:'#CE93D8',neutral:'var(--gold)'};
+  el('endRank').style.color=pColors[path]||'var(--gold)';
+  const pathLabels={hero:'⚖️ Hero Agent',villain:'🦈 Villain Agent',hybrid:'🎯 Hybrid Agent',neutral:'🎲 Undefined Path'};
+  const pathBadgeColors={hero:'background:rgba(33,150,243,.2);border:1px solid rgba(33,150,243,.4);color:#64B5F6;',villain:'background:rgba(229,57,53,.2);border:1px solid rgba(229,57,53,.4);color:#EF9A9A;',hybrid:'background:rgba(156,39,176,.2);border:1px solid rgba(156,39,176,.4);color:#CE93D8;',neutral:'background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);'};
+  const badge=el('endPathBadge');badge.textContent=pathLabels[path];badge.style.cssText=pathBadgeColors[path];
+  let roast=TITLE_ROASTS[title]||"The market has spoken.";
+  if(reason==='bankrupt')roast="You went completely bankrupt. Not even your TC is answering.";
+  if(reason==='scandal')roast="Risk maxed out. The board is investigating. The press has your photo.";
+  el('endRoast').textContent=roast;
+  el('endCash').textContent=fmt(Math.max(0,G.cash));el('endDeals').textContent=G.deals;el('endRep').textContent=clamp(G.rep,0,100);
+  el('endScore').textContent=score;el('endBestStreak').textContent=G.bestStreak;
+
+  // Career card
+  el('ccTitle').textContent=title;
+  el('ccPath').textContent=pathLabels[path];
+  el('ccScore').textContent=score+' pts';
+  el('ccCash').textContent=fmt(Math.max(0,G.cash));
+  el('ccDeals').textContent=G.deals;
+  el('ccRep').textContent=clamp(G.rep,0,100);
+  el('ccStreak').textContent=G.bestStreak+'🔥';
+  el('ccQuote').textContent='"'+roast+'"';
+  const tot2=Math.max(1,G.heroC+G.villainC+G.hybridC);
+  const hp2=Math.round(G.heroC/tot2*100),vp2=Math.round(G.villainC/tot2*100);
+  el('ccDna').innerHTML=`<div style="flex:${Math.max(0.05,hp2)};background:var(--hero);"></div><div style="flex:${Math.max(0.05,100-hp2-vp2)};background:var(--hybrid);"></div><div style="flex:${Math.max(0.05,vp2)};background:var(--villain);"></div>`;
+  
+  // DNA end
+  const tot=Math.max(1,G.heroC+G.villainC+G.hybridC);
+  const hp=Math.round(G.heroC/tot*100),vp=Math.round(G.villainC/tot*100),hyp=100-hp-vp;
+  el('etHero').style.flex=Math.max(0.05,hp);el('etVillain').style.flex=Math.max(0.05,vp);el('etHybrid').style.flex=Math.max(0.05,hyp);
+  el('etHeroPct').textContent=hp;el('etVillainPct').textContent=vp;el('etHybridPct').textContent=hyp;
+
+  // Controversial pick
+  if(G.controversial){
+    const cw=el('controversialWrap');if(cw)cw.style.display='block';
+    const cd=el('controversialDesc');if(cd)cd.textContent=`In "${G.controversial.title}" you chose: "${G.controversial.choice}"`;
+    const cb=el('controversialBadge');if(cb)cb.textContent=G.controversial.outTitle;
+  }
+
+  const prevLine=el('prevLine');
+  if(prev!==null){const diff=score-prev;prevLine.style.display='block';prevLine.textContent=diff>=0?`🎯 Beat your previous score by ${diff} pts!`:`📉 Previous best: ${prev} pts — down ${Math.abs(diff)}`;prevLine.style.color=diff>=0?'var(--gold)':'rgba(245,245,240,.35)';}
+  showScreen('end-screen');
+  if(G.deals>3||score>200)launchConfetti();
+}
+
+// ══════════════════════════════════════════════════════
+// SHARE
+// ══════════════════════════════════════════════════════
+function shareResult(){
+  const title=getTitle();const path=getDominantPath();
+  const pathEmojis={hero:'⚖️',villain:'🦈',hybrid:'🎯',neutral:'🎲'};
+  const score=calcScore();
+  const text=[
+    '🏢 OFFER WARS · Mato Realty LLC',
+    '─────────────────────────',
+    `${pathEmojis[path]} ${path.charAt(0).toUpperCase()+path.slice(1)} Agent`,
+    `👑 ${title}`,
+    `📊 Score: ${score} pts`,
+    `💰 ${fmt(Math.max(0,G.cash))}  🏠 ${G.deals} deals  ⭐ ${clamp(G.rep,0,100)} rep`,
+    `🔥 Best Streak: ${G.bestStreak}`,
+    '─────────────────────────',
+    `"${TITLE_ROASTS[title]||'The market has spoken.'}"`,
+    '',
+    `Can you beat ${score} pts?`,
+    'matorealty.com/offerwars'
+  ].join('\n');
+  try{navigator.clipboard.writeText(text);}catch(e){}
+  showToast('Career card copied! 📋 Paste it anywhere.');
+}
+
+function challengeFriend(){
+  const title=getTitle();const score=calcScore();
+  const text=`⚔️ I scored ${score} pts as a ${title} in Offer Wars.\n\nThink you can beat me?\n\n👉 matorealty.com/offerwars`;
+  try{navigator.clipboard.writeText(text);}catch(e){}
+  showToast('Challenge copied! Send it to a friend.');
+}
+
+function showToast(msg){const t=el('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+
+// ══════════════════════════════════════════════════════
+// EFFECTS
+// ══════════════════════════════════════════════════════
+function shakeScreen(){document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),500);}
+function launchConfetti(){
+  const wrap=el('cfWrap');const cols=['#C9A84C','#E8C97A','#2196F3','#E53935','#9C27B0','#4CAF50','#FF9800','#fff'];
+  for(let i=0;i<80;i++){const p=document.createElement('div');p.className='cf';p.style.cssText=`left:${Math.random()*100}%;top:-15px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-duration:${1.5+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s;`;wrap.appendChild(p);setTimeout(()=>p.remove(),4000);}
+}
+function floatIncome(amount){
+  const e=document.createElement('div');e.className='fi';
+  e.style.cssText=`left:${15+Math.random()*40}%;top:20%;color:${amount>0?'#4CAF50':'#EF9A9A'};`;
+  e.textContent=(amount>0?'+':'')+fmt(amount);document.body.appendChild(e);setTimeout(()=>e.remove(),1500);
+}
+
+// ══════════════════════════════════════════════════════
+// STAR FIELD
+// ══════════════════════════════════════════════════════
+function buildStars(){const sf=el('starField');if(!sf)return;for(let i=0;i<60;i++){const s=document.createElement('div');s.className='star';const sz=1+Math.random()*2.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--del:${-Math.random()*4}s;`;sf.appendChild(s);}}
+function animateLiveCount(){setInterval(()=>{const el2=el('liveCount');if(!el2)return;const delta=Math.floor(Math.random()*15)-5;const cur=parseInt(el2.textContent.replace(/[^0-9]/g,''))||2800;el2.textContent=`${(cur+delta).toLocaleString()} agents playing now`;},4000);}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  buildStars();animateLiveCount();
+  const hasSave=load();
+  if(hasSave&&G.round>0&&G.round<G.totalRounds&&G.queue&&G.queue.length>0){el('contLink').style.display='inline';}
+  updateHUD();
+  // Set daily challenge desc
+  const today=new Date();const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const desc=el('dailyChallengeDesc');
+  if(desc)desc.textContent=`${days[today.getDay()]} challenge — compete on the global board`;
+});
+</script>
+</body>
+</html>
